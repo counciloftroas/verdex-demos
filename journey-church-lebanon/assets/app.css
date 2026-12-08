@@ -358,3 +358,33 @@ td{white-space:nowrap}
   .signin .photo{min-height:0;height:240px}
 }
 @media (max-width:640px){.toolbar select{flex:1 1 140px}}
+/* Sidebar learner row with progress ring, as in the M2M sidebar */
+.me{display:flex;align-items:center;gap:var(--s3);padding:0 var(--s2);text-decoration:none;color:var(--on-dark)}
+.me>span{display:flex;flex-direction:column;min-width:0;font-size:14px;line-height:1.35}
+.me b{font-weight:600;color:var(--on-dark)}
+.me>span>span{color:var(--on-dark-2)}
+.me .ring .track{stroke:var(--on-dark-line)}
+.me .ring .arc{stroke:#fff}
+.me .ring .ring-val{font-size:13px;color:var(--on-dark)}
+/* Roster chart: wide on desktop, compact on phones */
+.chart-wrap svg{min-width:0}
+.chart.compact{display:none}
+@media (max-width:640px){.chart.wide{display:none}.chart.compact{display:block}.chart text{font-size:13px}}
+/* Roster on phones: each learner becomes a compact two-column row, no sideways scrolling */
+@media (max-width:640px){
+  .table-wrap{overflow:visible}
+  table,tbody{display:block}
+  thead{display:none}
+  tbody tr{display:grid;grid-template-columns:1fr auto;column-gap:var(--s3);row-gap:6px;padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+  tbody tr[hidden]{display:none}
+  tbody tr:last-child{border-bottom:0}
+  tbody tr:hover{background:none}
+  td{padding:0;border:0;font-size:14px;color:var(--muted)}
+  td.name{grid-column:1;grid-row:1;font-size:15px}
+  td:nth-child(6){grid-column:2;grid-row:1;align-self:center;justify-self:end}
+  td:nth-child(2){grid-column:1;grid-row:2;padding-left:44px}
+  td:nth-child(5){grid-column:2;grid-row:2;text-align:right}
+  td:nth-child(3){grid-column:1;grid-row:3;padding-left:44px}
+  td:nth-child(4){grid-column:2;grid-row:3;justify-self:end;display:flex;align-items:center;gap:var(--s2);color:var(--ink)}
+  td:nth-child(4) .bar{width:64px}
+}

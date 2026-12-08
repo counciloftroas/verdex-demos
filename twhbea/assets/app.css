@@ -124,8 +124,8 @@ svg.i.sm{width:16px;height:16px}
 .stat .rule.gold{background:var(--gold)}
 .card-title{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
 .card-title>span{white-space:nowrap}
-.chart-wrap{overflow-x:auto}
-.chart-wrap svg{min-width:560px}
+.chart-m{display:none}
+@media (max-width:640px){.chart-d{display:none}.chart-m{display:block}.chart-m text{font-size:12px}}
 .card-title a{font-size:14px;font-weight:600;color:var(--gold-deep);text-decoration:none}
 .card-title a:hover{text-decoration:underline}
 
@@ -342,3 +342,12 @@ td .bar{width:120px;display:inline-block;vertical-align:middle;margin-right:8px}
 .tbl-wrap table{min-width:760px}
 .btn{white-space:nowrap}
 @media (max-width:900px){.landing .panel{justify-content:flex-start}}
+/* roster on phones: drop cohort and last-active columns, show cohort under the name */
+.m-only{display:none}
+@media (max-width:640px){
+  .tbl-wrap table{min-width:0}
+  .c-cohort,.c-last{display:none}
+  .m-only{display:inline}
+  th,td{padding-left:12px;padding-right:12px}
+  td .bar{width:64px;display:block;margin:0 0 4px}
+}

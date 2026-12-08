@@ -1,7 +1,7 @@
 /* TSOM Learning demo. Sample progress is kept in localStorage on this device only. */
 (function () {
   var KEY = { lesson: 'tsom.demo.m5l1.done', quiz: 'tsom.demo.m5.quiz', reflect: 'tsom.demo.m5l1.reflection' };
-  var DOC_TOTAL = 27, DOC_BASE = 13, TRACK_COURSES = 9, TRACK_DONE = 3;
+  var DOC_TOTAL = 27, DOC_BASE = 13, TRACK_COURSES = 9, TRACK_DONE = 8;
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }

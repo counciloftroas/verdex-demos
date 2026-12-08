@@ -535,7 +535,7 @@ window.PBDA = {
     },
     {
      "n": 4,
-     "title": "Fall of Grade 8: Mock Interviews",
+     "title": "Fall of Grade 8: Discover and Prepare",
      "lessons": [
       {
        "id": "secondary-school-journey-4-1",
@@ -546,7 +546,7 @@ window.PBDA = {
       },
       {
        "id": "secondary-school-journey-4-2",
-       "title": "Practicing with PBDA faculty",
+       "title": "Mock interviews with PBDA faculty",
        "mins": 15,
        "kind": "lesson",
        "href": null

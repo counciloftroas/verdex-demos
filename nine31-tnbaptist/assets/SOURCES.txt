@@ -13,8 +13,6 @@ img/open-bible.webp             https://tnbaptist.org/wp-content/uploads/2025/07
 img/camp-encounter-teaching.webp https://tnbaptist.org/wp-content/uploads/2026/09/IMG_3710.Camp-Encounter.webp (TBMB story photo, Camp Encounter)
 img/baptism-tank.webp           https://tnbaptist.org/wp-content/uploads/2026/08/baptism100.webp (Cooperative Program "The Work Is Worth It" page)
 img/lakeside-baptism.webp       https://tnbaptist.org/wp-content/uploads/2026/10/IL-1-Beloved-Community-church-baptism.webp (Illinois partnership missions page)
-img/study-desk.webp             https://tnbaptist.org/wp-content/uploads/2026/10/laptop-bible-2260702816.webp (Nine31 Residency/Intern pages; appears to be licensed stock)
-img/bible-study.jpg             https://tnbaptist.org/wp-content/uploads/2026/09/hand-holding-bible-studying.jpg (TBMB media library; appears to be licensed stock)
 
 FONTS
 fonts/Inter-var.woff2, fonts/InriaSerif-*.woff2  Google Fonts (Inter and Inria Serif are the two families tnbaptist.org loads via its Elementor kit)

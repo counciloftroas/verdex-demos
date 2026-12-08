@@ -424,3 +424,20 @@ tbody tr:hover { background: var(--surface-muted); }
 
 th:first-child, td:first-child { padding-left: 24px; }
 th:last-child, td:last-child { padding-right: 24px; }
+.invite { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.invite-note { font-size: 13px; color: var(--muted); min-height: 1em; }
+@media (max-width: 860px) { .invite { align-items: flex-start; } }
+.empty a { display: inline-block; white-space: nowrap; font-weight: 600; padding: 4px 2px; }
+.signin-photo::after { background: rgba(4,22,63,.3); }
+.signin-foot a, .walk-contact a { white-space: nowrap; }
+@media (max-width: 1100px) { .signin-inner { margin-bottom: 32px; } }
+@media (min-width: 701px) {
+  td[data-l="Cohort"], td[data-l="Course"] { white-space: normal; min-width: 120px; }
+  td, th { padding-left: 12px; padding-right: 12px; }
+  .pcell { min-width: 130px; }
+}
+@media (min-width: 701px) and (max-width: 1360px) {
+  .pcell { min-width: 104px; gap: 8px; }
+  .person small { display: none; }
+  td[data-l="Cohort"], td[data-l="Course"] { min-width: 96px; }
+}

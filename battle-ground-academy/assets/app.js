@@ -114,7 +114,7 @@
     return '<div class="ring" style="width:' + size + 'px;height:' + size + 'px" role="img" aria-label="' + pct + '% complete">' +
       '<svg width="' + size + '" height="' + size + '"><circle class="tr" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke-width="' + stroke + '"/>' +
       '<circle class="fg" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + off + '"/></svg>' +
-      '<b>' + pct + '%</b></div>';
+      '<b style="font-size:' + Math.round(size * (pct === 100 ? .2 : .25)) + 'px">' + pct + '%</b></div>';
   };
   window.BGABar = function (pct, cls) {
     return '<div class="bar ' + (cls || '') + (pct >= 100 ? ' done' : '') + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>';

@@ -43,6 +43,10 @@
         });
         each('[data-module="' + key + '"]', function (el) { el.classList.toggle('done', md === ids.length); });
       });
+      var finished = Object.keys(DATA[c].modules).filter(function (m) {
+        return DATA[c].modules[m].every(function (id) { return done[id]; });
+      }).length;
+      each('[data-mods-done="' + c + '"]', function (el) { el.textContent = finished + (finished === 1 ? ' module' : ' modules'); });
       allD += cd; allT += ct;
       var p = pct(cd, ct);
       each('[data-course-pct="' + c + '"]', function (el) { el.textContent = p + '%'; });
@@ -142,7 +146,7 @@
       }
       if (right >= 4) {
         title.textContent = 'You scored ' + right + ' of ' + total;
-        text.textContent = 'Module 3 is complete. Your group leader can see your result.';
+        text.textContent = 'You passed the Module 3 check. Your group leader can see your result.';
         markDone('herm-3-q');
         back.hidden = false;
       } else {

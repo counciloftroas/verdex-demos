@@ -43,7 +43,7 @@ FC.page = function () {
     '<section class="card"><div style="display:flex;align-items:center;gap:20px">' + FC.ring(s.pct, 88, 8, false, "Course progress") +
     '<div><h3>Course progress</h3><p class="muted small">' + s.done + " of " + s.total + " lessons complete</p></div></div></section>" +
     '<section class="card"><h3 style="margin-bottom:12px">Your cohort</h3><div class="stack">' +
-    ["MV", "HB", "CT", "AW"].map(function (x, i) { return '<span class="avatar ' + ["sky", "cream", "", "sky"][i] + '">' + x + "</span>"; }).join("") +
-    '</div><p class="muted small">' + (id === "residency" ? "4 residents · weekly huddle with your coach" : id === "serve" ? "Serve teams at The Farms · 8 and 9:30 am" : "December First Connection group") + '</p><a class="btn btn-ghost" style="margin-top:16px;width:100%" href="dashboard.html">Open discussion</a></section>' +
+    ({ residency: ["MV", "HB", "CT"], serve: ["AW", "LF", "GO", "BC"], "first-connection": ["RM", "SH", "OP"] }[id] || []).map(function (x, i) { return '<span class="avatar ' + ["sky", "cream", "", "sky"][i] + '">' + x + "</span>"; }).join("") +
+    '</div><p class="muted small">' + (id === "residency" ? "You and 3 other residents · weekly huddle with your coach" : id === "serve" ? "Serve teams at The Farms · 8 and 9:30 am" : "December First Connection at The Farms") + '</p><a class="btn btn-ghost" style="margin-top:16px;width:100%" href="dashboard.html">Open discussion</a></section>' +
     "</div></div>";
 };

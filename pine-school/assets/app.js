@@ -102,6 +102,7 @@
     if (state.reflection) { ta.value = state.reflection; note.textContent = 'Saved on this device.'; }
     var t;
     ta.addEventListener('input', function () {
+      state.reflection = ta.value; save(state);
       clearTimeout(t);
       note.textContent = 'Saving…';
       t = setTimeout(function () {
@@ -164,6 +165,15 @@
     });
   }
 
+  /* ---------- upcoming dates stay a few school days ahead of today */
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  $all('[data-due]').forEach(function (el) {
+    var d = new Date(); d.setDate(d.getDate() + parseInt(el.getAttribute('data-due'), 10));
+    if (d.getDay() === 6) d.setDate(d.getDate() + 2); else if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    if (el.getAttribute('data-due-fmt') === 'short') el.textContent = MON[d.getMonth()] + ' ' + d.getDate();
+    else el.innerHTML = '<b>' + d.getDate() + '</b>' + MON[d.getMonth()];
+  });
+
   /* ---------- discussion reply (local only) */
   var reply = $('[data-reply]');
   if (reply) reply.addEventListener('submit', function (ev) {
@@ -173,6 +183,7 @@
     post.innerHTML = '<span class="avatar avatar-sm">JE</span><div><p class="post-who">Jordan Ellis <span class="meta">· just now</span></p><p></p></div>';
     post.querySelector('div p:last-child').textContent = v;
     reply.parentNode.insertBefore(post, reply); input.value = '';
+    $all('[data-post-count]').forEach(function (el) { el.textContent = (parseInt(el.textContent, 10) || 0) + 1; });
   });
 
   /* ---------- roster filters */

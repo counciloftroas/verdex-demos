@@ -55,6 +55,11 @@
     document.querySelectorAll('[data-module="calling-2"]').forEach(function (e) {
       e.classList.toggle("done", m === dyn.length); e.classList.toggle("active", m < dyn.length);
     });
+    // Resume button follows the learner: lesson first, then the session check
+    document.querySelectorAll("[data-resume]").forEach(function (a) {
+      if (state.done["calling-2-1"] && !state.done["calling-2-2"]) { a.href = "quiz.html"; a.firstChild.textContent = "Take the session check "; }
+      else if (state.done["calling-2-1"] && state.done["calling-2-2"]) { a.href = "course-calling.html"; a.firstChild.textContent = "Open course "; }
+    });
     var rc = document.querySelector("[data-reflections]");
     if (rc) rc.textContent = 4 + (state.reflection && state.reflection.trim() ? 1 : 0);
   }
@@ -65,6 +70,7 @@
     var open = document.body.classList.toggle("nav-open");
     btn.setAttribute("aria-expanded", open ? "true" : "false");
     btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    btn.querySelector("svg").innerHTML = open ? '<path d="M18 6 6 18M6 6l12 12"/>' : '<path d="M4 6h16M4 12h16M4 18h16"/>';
   });
 
   function initLesson() {
@@ -73,14 +79,16 @@
     ta.value = state.reflection || "";
     var t;
     function persist(msg) {
-      state.reflection = ta.value; save(state); render();
-      var d = new Date();
-      st.textContent = msg + " " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      var d = new Date(), when = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      state.reflection = ta.value;
+      state.reflectionAt = d.toLocaleDateString([], { month: "short", day: "numeric" }) + " at " + when;
+      save(state); render();
+      st.textContent = msg + " " + when;
     }
-    if (state.reflectionAt) st.textContent = "Saved " + state.reflectionAt;
+    if (state.reflectionAt && ta.value) st.textContent = "Saved " + state.reflectionAt;
     ta.addEventListener("input", function () {
       st.textContent = "Saving…"; clearTimeout(t);
-      t = setTimeout(function () { persist("Saved at"); state.reflectionAt = "earlier on this device"; save(state); }, 600);
+      t = setTimeout(function () { persist("Saved at"); }, 600);
     });
     sb.addEventListener("click", function () { persist("Saved at"); });
     function paint() {
@@ -120,7 +128,7 @@
       var p = Math.round(100 * right / qs.length), pass = right >= 4;
       document.getElementById("scoreTitle").textContent = "You scored " + right + " of " + qs.length;
       document.getElementById("scoreMsg").textContent = pass
-        ? "Session check complete. Your progress has been updated and your mentor can see your result."
+        ? "Session check complete. Your course progress has been updated."
         : "Review the lesson and try again. You need 4 of 5 to complete this step.";
       setRing(document.getElementById("scoreRing"), p);
       score.classList.add("show");
@@ -154,6 +162,8 @@
       line.textContent = "Showing " + n + " of " + rows.length + " learners";
     }
     [q, fc, fs].forEach(function (el) { el.addEventListener("input", apply); el.addEventListener("change", apply); });
+    var ib = document.getElementById("inviteBtn"), inote = document.getElementById("inviteNote");
+    if (ib) ib.addEventListener("click", function () { inote.textContent = "Invitations are turned off in this demo."; });
     document.getElementById("clear").addEventListener("click", function (e) { e.preventDefault(); q.value = ""; fc.value = ""; fs.value = ""; apply(); });
   }
 

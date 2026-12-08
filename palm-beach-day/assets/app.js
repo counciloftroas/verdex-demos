@@ -104,6 +104,9 @@
       }
     });
 
+    // coming-up items disappear once done
+    document.querySelectorAll('[data-up]').forEach(function (li) { li.hidden = isDone(li.getAttribute('data-up')); });
+
     // dashboard continue card
     var dc = course('digital-citizenship');
     var link = document.querySelector('[data-continue-link]');

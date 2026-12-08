@@ -288,7 +288,7 @@ window.LMC = {
      "lessons": [
       {
        "id": "responsible-pier-m4-l1",
-       "title": "Monofilament recycling bins",
+       "title": "Pollution prevention on participating piers",
        "minutes": 6
       },
       {

@@ -42,10 +42,10 @@
   <main class="main" id="main">
     <div class="wrap">
 
-      <div class="page-head"><div><h1>Learners</h1><p>Everyone on the Nine31 Pathway at your church, by cohort. Sample data.</p></div><a class="btn btn-ghost" href="mailto:rick@verdex.life?subject=Tennessee%20Baptist%20Mission%20Board%20(Nine31%20Leadership)%20LMS%20walkthrough"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Invite learners</a></div>
+      <div class="page-head"><div><h1>Learners</h1><p>Everyone on the Nine31 Pathway at your church, by cohort. Sample data.</p></div><div class="invite"><button class="btn btn-ghost" id="inviteBtn" type="button"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Invite learners</button><span class="invite-note" id="inviteNote" role="status"></span></div></div>
       <section class="grid g-4" aria-label="Summary">
         <div class="card stat"><span class="lbl">Active learners</span><span class="val">12</span><span class="sub">Across 6 cohorts</span><span class="rule on"></span></div>
-        <div class="card stat"><span class="lbl">Average progress</span><span class="val">56%</span><span class="sub">Up 9 points this month</span><span class="rule"></span></div>
+        <div class="card stat"><span class="lbl">Average progress</span><span class="val">54%</span><span class="sub">Up 9 points this month</span><span class="rule"></span></div>
         <div class="card stat"><span class="lbl">Courses completed</span><span class="val">3</span><span class="sub">Ready for the next level</span><span class="rule"></span></div>
         <div class="card stat"><span class="lbl">Need follow-up</span><span class="val">2</span><span class="sub">No activity in 7+ days</span><span class="rule"></span></div>
       </section>
@@ -56,14 +56,14 @@
         </section>
         <section class="card pad" aria-label="Progress by course">
           <div class="sec-head"><h2>By course</h2></div>
-          <div class="list"><div class="li" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:8px"><span class="t" style="font-size:14px">Decoding the Divine Invitation</span><span style="font-size:14px;color:var(--ink);font-weight:600">49%</span></div><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="49" ><i style="width:49%"></i></div><div class="s" style="margin-top:6px;font-size:13px">5 learners enrolled</div></div><div class="li" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:8px"><span class="t" style="font-size:14px">The Five Pillars of Leadership</span><span style="font-size:14px;color:var(--ink);font-weight:600">75%</span></div><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" ><i style="width:75%"></i></div><div class="s" style="margin-top:6px;font-size:13px">4 learners enrolled</div></div><div class="li" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:8px"><span class="t" style="font-size:14px">Nine31 Church Campaign: Pray. Preach. Respond.</span><span style="font-size:14px;color:var(--ink);font-weight:600">43%</span></div><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="43" ><i style="width:43%"></i></div><div class="s" style="margin-top:6px;font-size:13px">3 learners enrolled</div></div></div>
+          <div class="list"><div class="li" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:8px"><span class="t" style="font-size:14px">Decoding the Divine Invitation</span><span style="font-size:14px;color:var(--ink);font-weight:600">40%</span></div><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" ><i style="width:40%"></i></div><div class="s" style="margin-top:6px;font-size:13px">4 learners enrolled</div></div><div class="li" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:8px"><span class="t" style="font-size:14px">The Five Pillars of Leadership</span><span style="font-size:14px;color:var(--ink);font-weight:600">60%</span></div><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" ><i style="width:60%"></i></div><div class="s" style="margin-top:6px;font-size:13px">5 learners enrolled</div></div><div class="li" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:8px"><span class="t" style="font-size:14px">Nine31 Church Campaign: Pray. Preach. Respond.</span><span style="font-size:14px;color:var(--ink);font-weight:600">64%</span></div><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" ><i style="width:64%"></i></div><div class="s" style="margin-top:6px;font-size:13px">3 learners enrolled</div></div></div>
         </section>
       </div>
       <section class="card" style="margin-top:24px" aria-label="Roster">
         <div class="tools">
           <div class="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><label class="sr-only" for="q">Search learners</label><input id="q" type="search" placeholder="Search by name, cohort or course"></div>
           <label class="sr-only" for="fc">Cohort</label>
-          <select id="fc"><option value="">All cohorts</option><option>Apprentice · Deacon</option><option>Apprentice · Intern</option><option>Apprentice · Small Group</option><option>Campaign leaders</option><option>Explorer Group A</option><option>Explorer Group B</option></select>
+          <select id="fc"><option value="">All cohorts</option><option>Apprentice · Deacon</option><option>Apprentice · Intern</option><option>Apprentice · Small Group Leader</option><option>Campaign leaders</option><option>Explorer Group A</option><option>Explorer Group B</option></select>
           <label class="sr-only" for="fs">Status</label>
           <select id="fs"><option value="">All statuses</option><option>On track</option><option>Needs follow-up</option><option>Completed</option><option>Not started</option></select>
         </div>
@@ -72,7 +72,7 @@
           <tbody id="roster"><tr data-cohort="Campaign leaders" data-status="On track" data-search="daniel reese campaign leaders nine31 church campaign">
           <td><div class="person"><span class="avatar">DR</span><div><b>Daniel Reese</b><small>daniel.reese@example.org</small></div></div></td>
           <td data-l="Cohort">Campaign leaders</td><td data-l="Course">Nine31 Church Campaign</td>
-          <td data-l="Progress"><div class="pcell"><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" ><i style="width:75%"></i></div><span>75%</span></div></td>
+          <td data-l="Progress"><div class="pcell"><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92" ><i style="width:92%"></i></div><span>92%</span></div></td>
           <td data-l="Last active">Today</td><td data-l="Status"><span class="tag">On track</span></td>
         </tr><tr data-cohort="Explorer Group A" data-status="On track" data-search="maria ortiz explorer group a decoding the divine invitation">
           <td><div class="person"><span class="avatar g">MO</span><div><b>Maria Ortiz</b><small>maria.ortiz@example.org</small></div></div></td>
@@ -94,9 +94,9 @@
           <td data-l="Cohort">Explorer Group B</td><td data-l="Course">The Five Pillars of Leadership</td>
           <td data-l="Progress"><div class="pcell"><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="61" ><i style="width:61%"></i></div><span>61%</span></div></td>
           <td data-l="Last active">2 days ago</td><td data-l="Status"><span class="tag">On track</span></td>
-        </tr><tr data-cohort="Explorer Group B" data-status="Completed" data-search="hannah pruitt explorer group b the five pillars of leadership">
+        </tr><tr data-cohort="Apprentice · Deacon" data-status="Completed" data-search="hannah pruitt apprentice · deacon the five pillars of leadership">
           <td><div class="person"><span class="avatar a">HP</span><div><b>Hannah Pruitt</b><small>hannah.pruitt@example.org</small></div></div></td>
-          <td data-l="Cohort">Explorer Group B</td><td data-l="Course">The Five Pillars of Leadership</td>
+          <td data-l="Cohort">Apprentice · Deacon</td><td data-l="Course">The Five Pillars of Leadership</td>
           <td data-l="Progress"><div class="pcell"><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" ><i style="width:100%"></i></div><span>100%</span></div></td>
           <td data-l="Last active">Nov 30</td><td data-l="Status"><span class="tag navy">Completed</span></td>
         </tr><tr data-cohort="Explorer Group B" data-status="Needs follow-up" data-search="caleb nguyen explorer group b the five pillars of leadership">
@@ -104,16 +104,16 @@
           <td data-l="Cohort">Explorer Group B</td><td data-l="Course">The Five Pillars of Leadership</td>
           <td data-l="Progress"><div class="pcell"><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="39" ><i style="width:39%"></i></div><span>39%</span></div></td>
           <td data-l="Last active">12 days ago</td><td data-l="Status"><span class="tag amber">Needs follow-up</span></td>
-        </tr><tr data-cohort="Apprentice · Small Group" data-status="Completed" data-search="grace mitchell apprentice · small group the five pillars of leadership">
+        </tr><tr data-cohort="Apprentice · Small Group Leader" data-status="Completed" data-search="grace mitchell apprentice · small group leader the five pillars of leadership">
           <td><div class="person"><span class="avatar g">GM</span><div><b>Grace Mitchell</b><small>grace.mitchell@example.org</small></div></div></td>
-          <td data-l="Cohort">Apprentice · Small Group</td><td data-l="Course">The Five Pillars of Leadership</td>
+          <td data-l="Cohort">Apprentice · Small Group Leader</td><td data-l="Course">The Five Pillars of Leadership</td>
           <td data-l="Progress"><div class="pcell"><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" ><i style="width:100%"></i></div><span>100%</span></div></td>
           <td data-l="Last active">Nov 21</td><td data-l="Status"><span class="tag navy">Completed</span></td>
-        </tr><tr data-cohort="Apprentice · Deacon" data-status="On track" data-search="samuel ortega apprentice · deacon decoding the divine invitation">
-          <td><div class="person"><span class="avatar a">SO</span><div><b>Samuel Ortega</b><small>samuel.ortega@example.org</small></div></div></td>
-          <td data-l="Cohort">Apprentice · Deacon</td><td data-l="Course">Decoding the Divine Invitation</td>
-          <td data-l="Progress"><div class="pcell"><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="83" ><i style="width:83%"></i></div><span>83%</span></div></td>
-          <td data-l="Last active">3 days ago</td><td data-l="Status"><span class="tag">On track</span></td>
+        </tr><tr data-cohort="Explorer Group B" data-status="Not started" data-search="ethan cole explorer group b the five pillars of leadership">
+          <td><div class="person"><span class="avatar a">EC</span><div><b>Ethan Cole</b><small>ethan.cole@example.org</small></div></div></td>
+          <td data-l="Cohort">Explorer Group B</td><td data-l="Course">The Five Pillars of Leadership</td>
+          <td data-l="Progress"><div class="pcell"><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" ><i style="width:0%"></i></div><span>0%</span></div></td>
+          <td data-l="Last active">Invited Dec 1</td><td data-l="Status"><span class="tag gray">Not started</span></td>
         </tr><tr data-cohort="Apprentice · Intern" data-status="Completed" data-search="abby lawson apprentice · intern decoding the divine invitation">
           <td><div class="person"><span class="avatar">AL</span><div><b>Abby Lawson</b><small>abby.lawson@example.org</small></div></div></td>
           <td data-l="Cohort">Apprentice · Intern</td><td data-l="Course">Decoding the Divine Invitation</td>
@@ -124,11 +124,11 @@
           <td data-l="Cohort">Campaign leaders</td><td data-l="Course">Nine31 Church Campaign</td>
           <td data-l="Progress"><div class="pcell"><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="54" ><i style="width:54%"></i></div><span>54%</span></div></td>
           <td data-l="Last active">Yesterday</td><td data-l="Status"><span class="tag">On track</span></td>
-        </tr><tr data-cohort="Campaign leaders" data-status="Not started" data-search="lauren brooks campaign leaders nine31 church campaign">
+        </tr><tr data-cohort="Campaign leaders" data-status="On track" data-search="lauren brooks campaign leaders nine31 church campaign">
           <td><div class="person"><span class="avatar a">LB</span><div><b>Lauren Brooks</b><small>lauren.brooks@example.org</small></div></div></td>
           <td data-l="Cohort">Campaign leaders</td><td data-l="Course">Nine31 Church Campaign</td>
-          <td data-l="Progress"><div class="pcell"><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" ><i style="width:0%"></i></div><span>0%</span></div></td>
-          <td data-l="Last active">Invited Dec 1</td><td data-l="Status"><span class="tag gray">Not started</span></td>
+          <td data-l="Progress"><div class="pcell"><div class="bar thin" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46" ><i style="width:46%"></i></div><span>46%</span></div></td>
+          <td data-l="Last active">4 days ago</td><td data-l="Status"><span class="tag">On track</span></td>
         </tr></tbody>
         </table></div>
         <div class="empty" id="empty">No learners match those filters. <a href="#" id="clear">Clear filters</a></div>
@@ -147,7 +147,7 @@
     </div>
   </main>
 </div>
-<script>window.N31_PROGRESS = {"calling": {"base": 3, "total": 18, "dyn": ["calling-2-1", "calling-2-2", "calling-2-3"]}, "character": {"base": 0, "total": 18, "dyn": []}, "campaign": {"base": 18, "total": 24, "dyn": []}};</script>
+<script>window.N31_PROGRESS = {"calling": {"base": 3, "total": 18, "dyn": ["calling-2-1", "calling-2-2", "calling-2-3"]}, "character": {"base": 0, "total": 18, "dyn": []}, "campaign": {"base": 22, "total": 24, "dyn": []}};</script>
 <script src="assets/app.js"></script>
 <script>N31.initAdmin();</script>
 </body>

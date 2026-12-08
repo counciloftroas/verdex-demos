@@ -11,10 +11,10 @@ window.BGA = {
       img: 'assets/img/el-pitch-stage.jpg',
       length: 'Two semesters',
       credit: '1 credit · Grade 12',
-      blurb: 'The Entrepreneurial Leadership capstone. Use the Lean LaunchPad method to answer a critical question for a local start-up, then build your own venture and pitch it to Nashville entrepreneurs and investors.',
+      blurb: 'The Entrepreneurial Leadership capstone. Use the Lean LaunchPad method to answer a critical question for a local start-up, then build your own venture and pitch it to a panel of Nashville entrepreneurs and venture capitalists.',
       modules: [
         { t: 'The capstone year', l: ['How the two semesters fit together', 'Inventory your team’s skill sets', 'Team charter, timeline and deliverables'] },
-        { t: 'Lean LaunchPad foundations', l: ['The business model canvas', 'Hypotheses are guesses, not facts', 'Getting out of the building'] },
+        { t: 'Lean LaunchPad foundations', l: ['Revisiting the business model canvas', 'Hypotheses are guesses, not facts', 'Getting out of the building'] },
         { t: 'Customer discovery', l: ['Interview questions that don’t lead', 'Running in-person interviews', 'In-market surveys that earn honest answers', 'Turning interview notes into evidence'] },
         { t: 'Your partner start-up’s critical question', l: ['First meeting with your founder', 'Framing the critical question', 'Research plan and data capture'] },
         { t: 'Delivering the solution set', l: ['Building a recommendation from evidence', 'Presenting to the founder', 'Team debrief: what we would pivot'] },
@@ -30,7 +30,7 @@ window.BGA = {
       short: 'EL elective',
       img: 'assets/img/students-quad.jpg',
       length: 'One semester',
-      credit: '0.5 credit · Grades 10–12',
+      credit: '0.5 credit',
       blurb: 'How a start-up gets, keeps and grows its customers. Product, price, place and promotion through the lens of a new venture, plus PR, social media, crowdfunding and guerrilla tactics.',
       modules: [
         { t: 'Get, keep and grow', l: ['Why start-ups market differently', 'The customer life cycle', 'Reading a strategic marketing plan'] },
@@ -49,7 +49,7 @@ window.BGA = {
       short: 'After junior year',
       img: 'assets/img/college-center.jpg',
       length: 'Spring + summer',
-      credit: 'Non-credit · Grade 11',
+      credit: 'Rising seniors',
       blurb: 'Get ready for the internship the EL program organizes with its Advisory Board after junior year: your professional profile, interviews, working with a mentor, and a weekly log you can bring back to the capstone.',
       modules: [
         { t: 'Your professional profile', l: ['A one-page résumé', 'Your personal brand', 'Writing to a host organization'] },
@@ -81,7 +81,7 @@ window.BGA = {
   discussion: [
     { n: 'Jordan Patel', i: 'JP', when: '2h', t: 'We drafted 14 interview questions and cut it to 6. Every one we kept starts with “Tell me about the last time…”' },
     { n: 'Maya Brooks', i: 'MB', when: '5h', t: 'Two of our interviews contradicted our survey. Bringing both to Thursday so we can decide which to trust.' },
-    { n: 'Sam Rivera', i: 'SR', when: '1d', t: 'Makerspace is open Wednesday after school if any team wants to start on a rough prototype early.' }
+    { n: 'Sam Rivera', i: 'SR', when: '1d', t: 'Anyone want to book makerspace time together and start on a rough prototype early?' }
   ],
 
   roster: [

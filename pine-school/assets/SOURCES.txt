@@ -7,9 +7,9 @@ logo/verdex-mark.svg      <- Verdex brand mark from the Verdex site reference (_
 img/campus.jpg         <- https://bbk12e1-cdn.myschoolcdn.com/2123/photo/orig_photo583938_5576640.jpg   (page: https://www.thepineschool.org/about/welcome-to-pine)
 img/classroom.jpg      <- https://bbk12e1-cdn.myschoolcdn.com/2123/photo/orig_photo583965_5976201.jpg   (page: https://www.thepineschool.org/academics/philosophy)
 img/field-day.jpg      <- https://bbk12e1-cdn.myschoolcdn.com/2123/photo/orig_photo584244_6053066.JPG   (page: https://www.thepineschool.org/school-life/school-life/our-community)
-img/field-study.jpg    <- https://bbk12e1-cdn.myschoolcdn.com/2123/photo/orig_photo584242_6053068.jpg   (page: https://www.thepineschool.org/school-life/school-life/learning-through-service)  [downloaded, not currently used]
+img/field-study.jpg    <- https://bbk12e1-cdn.myschoolcdn.com/2123/photo/orig_photo584242_6053068.jpg   (page: https://www.thepineschool.org/school-life/school-life/learning-through-service)  [considered; not included in site/]
 img/outdoor-learning.jpg          <- https://bbk12e1-cdn.myschoolcdn.com/ftpimages/2123/list/orig_list111400_26122.jpg (735px original; page: https://www.thepineschool.org/academics/technology)
-img/swamp-walk.jpg     <- https://bbk12e1-cdn.myschoolcdn.com/2123/photo/orig_photo585354_5580840.jpeg  (page: https://www.thepineschool.org/school-life/school-life/beyond-the-classroom)  [downloaded, not currently used]
+img/swamp-walk.jpg     <- https://bbk12e1-cdn.myschoolcdn.com/2123/photo/orig_photo585354_5580840.jpeg  (page: https://www.thepineschool.org/school-life/school-life/beyond-the-classroom)  [considered; not included in site/]
 img/laptops.jpg        <- https://bbk12e1-cdn.myschoolcdn.com/ftpimages/2123/list/orig_list111397_26119.JPG (page: https://www.thepineschool.org/academics/technology)
 img/student-laptop.jpg <- https://bbk12e1-cdn.myschoolcdn.com/ftpimages/2123/list/large_list111394_28692.jpg (page: https://www.thepineschool.org/academics/technology)
 

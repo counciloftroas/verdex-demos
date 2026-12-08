@@ -9,10 +9,6 @@ img/favicon.png
   file: https://resources.finalsite.net/images/v1682700476/pbdayorg/smp36czishf5wuh4cdsl/favicon-32x321.png
   page: https://www.pbday.org/ (favicon)
 
-img/innovation-lab-lower.jpg
-  file: https://resources.finalsite.net/images/v1686847360/pbdayorg/yrigqhd1lnjamprkdzaz/InnovationLabLowerCampus.jpg
-  page: https://www.pbday.org/academics/technology-innovation
-
 img/innovation-upper.jpg
   file: https://resources.finalsite.net/images/v1692111398/pbdayorg/oud6pvm1tlaj5aphjhih/UpperCampusInnovation.png
   page: https://www.pbday.org/academics/technology-innovation

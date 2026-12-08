@@ -11,7 +11,7 @@ FC.courses = [
     title: "Residency Foundations: Planting Neighborhood Churches",
     short: "Residency Foundations",
     audience: "For Family Church residents",
-    photo: "assets/img/groups.jpg",
+    photo: "assets/img/farms-campus.jpg",
     length: "8 weeks",
     hours: "16 hrs",
     desc: "For residents preparing to plant or lead a neighborhood church. Built around the Relentless Pursuit strategy: a neighborhood church in a neighborhood building with a neighborhood pastor who speaks the neighborhood language.",
@@ -39,7 +39,7 @@ FC.courses = [
       { t: "Called to Serve", lessons: [["God has given you gifts", "Reading · 6 min"], ["Serving as worship", "Video · 5 min"]] },
       { t: "Find Your Team", lessons: [["Kids, Students and Connections", "Reading · 7 min"], ["Worship & Production Arts, Creative and Church Support", "Reading · 7 min"], ["Choose your team", "Form"]] },
       { t: "Sunday at The Farms", lessons: [["How a Sunday runs at 8 and 9:30", "Reading · 6 min"], ["Arrive, huddle, serve", "Video · 6 min"]] },
-      { t: "Kids: Partnering with Parents", lessons: [["Birth through Grade 5", "Reading · 8 min"], ["Teaching the same Bible story as the adults", "Video · 7 min"], ["Check-in and pick-up", "Reading · 6 min"]] },
+      { t: "Kids: Partnering with Parents", lessons: [["Birth through Grade 5", "Reading · 8 min"], ["Teaching what the adults are learning", "Video · 7 min"], ["Check-in and pick-up", "Reading · 6 min"]] },
       { t: "Keeping Kids and Students Safe", lessons: [["Safety essentials for every volunteer", "Reading · 10 min"], ["What to do when something is wrong", "Reading · 8 min"], ["Safety acknowledgement", "Sign-off"]] },
       { t: "Connections: Friends Feel Like Family", lessons: [["Welcoming a first-time guest", "Reading · 6 min"], ["Plan Your Visit guests", "Video · 5 min"]] },
       { t: "Serving Outside the Walls", lessons: [["Neighborhood schools", "Reading · 6 min"], ["Our community partners", "Reading · 6 min"], ["Your first serve date", "Checklist"]] }

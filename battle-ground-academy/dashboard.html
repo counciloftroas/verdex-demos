@@ -39,7 +39,7 @@
     </div>
 
     <section style="margin-top:24px">
-      <div class="sec-title"><h2>Capstone Team 4</h2><a href="course-ame.html#m3">Module 3 discussion</a></div>
+      <div class="sec-title"><h2>Capstone Team 4</h2><a href="course-ame.html#m3">Open module 3</a></div>
       <div class="card">
         <ul class="plain disc" id="disc"></ul>
         <form class="reply" id="reply"><label class="sr" for="msg">Reply to your team</label><input id="msg" placeholder="Reply to your team" autocomplete="off"><button class="btn btn-primary" type="submit">Post</button></form>
@@ -55,12 +55,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var nx = S.nextLesson(ame) || { mi: 8, li: 3 };
   var mp = S.modPct(ame, nx.mi);
+  var live = S.lessonHref(ame, nx.mi, nx.li) === 'lesson.html';
+  document.getElementById('resume').setAttribute('href', S.lessonHref(ame, nx.mi, nx.li));
   document.getElementById('resume').innerHTML =
     '<div class="ph"><img src="assets/img/atrium.jpg" alt=""></div><div class="body">' +
     '<span class="meta">Continue where you left off · ' + ame.short + '</span>' +
     '<h2>' + S.esc(ame.modules[nx.mi].l[nx.li]) + '</h2>' +
-    '<span class="meta">Module ' + (nx.mi + 1) + ': ' + S.esc(ame.modules[nx.mi].t) + ' · 14 min read</span>' +
-    '<div class="row">' + BGABar(mp.pct) + '<span class="small muted">' + mp.n + '/' + mp.of + '</span><span class="btn btn-primary">Resume</span></div></div>';
+    '<span class="meta">Module ' + (nx.mi + 1) + ': ' + S.esc(ame.modules[nx.mi].t) + ' · ' + (live ? '14 min read' : 'Next in your course') + '</span>' +
+    '<div class="row">' + BGABar(mp.pct) + '<span class="small muted">' + mp.n + '/' + mp.of + '</span><span class="btn btn-primary">' + (live ? 'Resume' : 'Open module') + '</span></div></div>';
 
   var all = D.courses.reduce(function (a, c) { var p = S.coursePct(c); a.n += p.n; a.of += p.of; return a; }, { n: 0, of: 0 });
   var cp = S.coursePct(ame);
@@ -70,7 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
     '<dl><div><dt>Lessons done</dt><dd>' + all.n + '</dd></div><div><dt>Reflections</dt><dd id="refl">7</dd></div><div><dt>Avg. check</dt><dd>92%</dd></div></dl>';
   try { if (localStorage.getItem('bga-demo-reflection')) document.getElementById('refl').textContent = '8'; } catch (e) {}
 
-  var stats = [['Courses enrolled', D.courses.length, false], ['Modules complete', D.courses.reduce(function (a, c) { return a + c.modules.filter(function (_, i) { return S.modPct(c, i).pct === 100; }).length; }, 0), true], ['Mentor sessions', '3', false], ['Pitch competition', 'Spring', false]];
+  var stats = [['Courses enrolled', D.courses.length, false], ['Modules complete', D.courses.reduce(function (a, c) { return a + c.modules.filter(function (_, i) { return S.modPct(c, i).pct === 100; }).length; }, 0), true], ['Mentor sessions', '3', false], ['Pitch competition', 'Year-end', false]];
   document.getElementById('stats').innerHTML = stats.map(function (s) {
     return '<div class="card stat"><span class="lab">' + s[0] + '</span><span class="val">' + s[1] + '</span><span class="rule' + (s[2] ? ' on' : '') + '"></span></div>';
   }).join('');

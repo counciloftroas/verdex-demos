@@ -81,7 +81,7 @@ button { font: inherit; }
   position: fixed; inset: 0 auto 0 0; width: var(--rail);
   background: var(--navy); color: var(--on-dark-2);
   display: flex; flex-direction: column; padding: var(--s5) var(--s4) var(--s4);
-  z-index: 40;
+  z-index: 40; overflow-y: auto; overscroll-behavior: contain;
 }
 .sidebar-brand { display: block; padding: 0 var(--s2) var(--s5); }
 .sidebar-brand img { width: 188px; height: auto; }
@@ -275,7 +275,7 @@ button { font: inherit; }
   display: flex; align-items: flex-end; color: #fff; margin-bottom: var(--s5);
   background-size: cover; background-position: center;
 }
-.course-hero::before { content: ""; position: absolute; inset: 0; background: rgba(0, 38, 74, 0.62); }
+.course-hero::before { content: ""; position: absolute; inset: 0; background: rgba(0, 38, 74, 0.76); }
 .course-hero .inner { position: relative; padding: var(--s6); display: grid; grid-template-columns: 1fr 280px; gap: var(--s6); align-items: end; width: 100%; }
 .course-hero h1 { color: #fff; font-size: 32px; }
 .course-hero p { color: var(--on-dark-2); margin-top: var(--s2); max-width: 620px; }
@@ -497,7 +497,7 @@ table.roster { width: 100%; border-collapse: collapse; font-size: 15px; }
   .roster th:nth-child(4), .roster td:nth-child(4) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
+  * { transition: none; animation: none !important; }
 }
 .sidebar .close-nav { display: none; position: absolute; top: var(--s3); right: var(--s3); width: 44px; height: 44px; place-items: center; background: transparent; border: 0; color: #fff; cursor: pointer; border-radius: var(--r-md); }
 .card.continue, .card.course-card, .card.module, .card.flush { padding: 0; }
@@ -514,10 +514,10 @@ table.roster { width: 100%; border-collapse: collapse; font-size: 15px; }
   .chart .card-head span { flex-basis: 100%; }
   .page-head .btn { display: none; }
 }
-.chart-narrow { display: none !important; }
+.chart .chart-narrow { display: none; }
 @media (max-width: 640px) {
-  .chart-wide { display: none !important; }
-  .chart-narrow { display: block !important; }
+  .chart .chart-wide { display: none; }
+  .chart .chart-narrow { display: block; }
   .roster th:nth-child(2), .roster td:nth-child(2) { display: none; }
   .roster td, .roster th { padding-left: var(--s2); padding-right: var(--s2); }
   .roster .prog { min-width: 0; }
@@ -531,3 +531,18 @@ table.roster { width: 100%; border-collapse: collapse; font-size: 15px; }
   .roster .name { font-size: 14px; }
   .roster td { font-size: 14px; }
 }
+
+/* short laptop screens: keep the whole rail visible */
+@media (min-width: 901px) and (max-height: 860px) {
+  .sidebar { padding-top: var(--s4); }
+  .sidebar-brand { padding-bottom: var(--s3); }
+  .sidebar-brand img { width: 168px; }
+  .nav a { min-height: 38px; }
+  .nav-divider { margin: 6px var(--s2); }
+  .sidebar-foot { gap: var(--s3); padding-top: var(--s3); }
+  .walkthrough { padding: var(--s3) var(--s4); }
+  .walkthrough .btn { margin-top: var(--s2); }
+}
+.up-next:hover h2 { text-decoration: underline; }
+
+[hidden] { display: none !important; }

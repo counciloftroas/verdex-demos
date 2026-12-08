@@ -5,12 +5,10 @@ Logos
 - assets/tsom-mark.png  <- cropped shield/flame mark from the TSOM wordmark above
 - assets/tnmn-logo-white.png <- https://images.squarespace-cdn.com/content/v1/670598a936a26d43777b7108/1728420261675-HV7NXY3C8KVJFN4TPBSY/TNMN+%2B+AG+1+%28White%29.png  (site header, https://www.tnaog.org)
 
-Photos (resized to max 1400px)
+Photos (resized to max 1400px). Used: tsom-class (sign-in, Homiletics), students-group (dashboard), gathering-room (Pentecostal Doctrine), conference-hall (Orientation), worship-crowd (lesson).
 - assets/img/tsom-class.jpg      <- https://images.squarespace-cdn.com/content/670598a936a26d43777b7108/7d10af01-796d-44ed-9ca8-d40e721bda7e/tsom_n3.jpg  (TSOM class, https://www.tnaog.org)
-- assets/img/teaching.jpg        <- https://images.squarespace-cdn.com/content/v1/670598a936a26d43777b7108/dc2eb5ba-8757-4894-bf5e-9b366211e66d/436816835_18431772886036390_3379715730155313387_n.jpg
 - assets/img/students-group.jpg  <- https://images.squarespace-cdn.com/content/v1/670598a936a26d43777b7108/5fc94209-6eda-4f57-881b-02527a09c046/464757121_18467599450042593_5243095544788904754_n.jpg
 - assets/img/gathering-room.jpg  <- https://images.squarespace-cdn.com/content/v1/670598a936a26d43777b7108/ed71e17c-a214-47f4-80c4-e1b8027a25cc/466357396_1047826490576510_8809328491549000843_n.jpg
-- assets/img/worship-stage.jpg   <- https://images.squarespace-cdn.com/content/v1/670598a936a26d43777b7108/1728420015066-3WEWAWO3MPYB0CNB1HBT/261635858_10161460399629418_7504374897240076347_n.jpg
 - assets/img/worship-crowd.jpg   <- https://images.squarespace-cdn.com/content/v1/670598a936a26d43777b7108/1728420015072-FY84TM9W6OAVLS4KYITU/65511919_10158576800699418_1005864332652707840_n.jpg
 - assets/img/conference-hall.jpg <- https://images.squarespace-cdn.com/content/v1/670598a936a26d43777b7108/1728420236760-GMEWF49YVBHBVPPH3W15/IMG_9824.JPG
 (The photo URLs were collected from https://www.tnaog.org pages: home, /tsom, /e4-nov-2026, /fierce-conference-2026, /youth-kids, /network-tour.)

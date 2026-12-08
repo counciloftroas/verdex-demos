@@ -302,7 +302,7 @@ td .pbar .bar { flex: 1; }
 .empty { padding: var(--s8); text-align: center; color: var(--muted); }
 .admin-two { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s6); margin: var(--s6) 0; }
 .chart svg { width: 100%; height: auto; display: block; }
-.chart text { font-family: var(--font-body); font-size: 13px; fill: var(--muted); }
+.chart text { font-family: var(--font-body); font-size: 14px; fill: var(--muted); }
 .legend { display: flex; gap: var(--s5); font-size: 14px; color: var(--muted); margin-top: var(--s3); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
 .needs li { font-size: 14px; }

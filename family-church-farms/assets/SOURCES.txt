@@ -3,7 +3,8 @@ All images downloaded from gofamilychurch.org on 2026-12-08, resized/re-encoded 
 
 fc-icon.png            https://gofamilychurch.org/wp-content/uploads/2021/05/cropped-FC-Icon-Transparent.png  (site favicon / FC mark)
 fc-lockup-dark.png     https://gofamilychurch.org/wp-content/uploads/2021/05/FC-Lockups-B_Campus-HOR-LU-1.png  (header logo, dark)
-img/farms-campus.jpg   https://gofamilychurch.org/wp-content/uploads/2021/05/FCF.jpg  (Family Church in The Farms campus sign; used on the Jupiter Farms location page)
+img/farms-campus.jpg   https://gofamilychurch.org/wp-content/uploads/2021/05/FCF.jpg  (Family Church in The Farms campus sign; Jupiter Farms location page; Residency course photo)
+img/farms-students.jpg https://gofamilychurch.org/wp-content/uploads/2021/10/FCF_Students.jpg  (students in the lobby with the FC wall mark; Jupiter Farms location page; sign-in hero)
 img/farms-kids.jpg     https://gofamilychurch.org/wp-content/uploads/2024/04/FarmsKids.png  (Farms kids ministry; Jupiter Farms location page)
 img/first-connection.jpg https://gofamilychurch.org/wp-content/uploads/2022/12/FirstConnectionLakeParkImage.jpg  (First Connection, Lake Park)
 img/serve-day.jpg      https://gofamilychurch.org/wp-content/uploads/2023/07/ServeDay08.jpg  (Serve Day volunteers)

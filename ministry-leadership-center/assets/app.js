@@ -169,9 +169,9 @@
   if (roster) {
     var qi = $("[data-filter-q]"), fc = $("[data-filter-cohort]"), fs = $("[data-filter-status]");
     function apply() {
-      var q = (qi.value || "").toLowerCase().trim(), c = fc.value, s = fs.value, n = 0;
+      var q = (qi.value || "").toLowerCase().replace(/[\u2018\u2019]/g, "'").trim(), c = fc.value, s = fs.value, n = 0;
       $$("tr", roster).forEach(function (tr) {
-        var show = (!q || tr.getAttribute("data-search").indexOf(q) > -1) && (!c || tr.getAttribute("data-cohort") === c) && (!s || tr.getAttribute("data-status") === s);
+        var show = (!q || tr.getAttribute("data-search").replace(/[\u2018\u2019]/g, "'").indexOf(q) > -1) && (!c || tr.getAttribute("data-cohort") === c) && (!s || tr.getAttribute("data-status") === s);
         tr.style.display = show ? "" : "none"; if (show) n++;
       });
       $("[data-rowcount]").textContent = n + (n === 1 ? " learner" : " learners");

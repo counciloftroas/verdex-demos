@@ -121,41 +121,50 @@
     });
   }
 
-  /* quiz */
-  var qs = $$(".q[data-q]");
+  /* quiz: answers are saved so the result survives a reload */
+  var qs = $$(".q[data-q]"), QK = "ca-demo-quiz-v1";
   if (qs.length) {
-    var answered = 0, right = 0;
+    var answered = 0, right = 0, picks = {};
     var qcount = $("#qcount"), qbar = $("#qbar"), score = $("#score");
-    qs.forEach(function (q) {
-      q.addEventListener("change", function (ev) {
-        if (q.classList.contains("answered")) return;
-        var pick = parseInt(ev.target.value, 10), ok = pick === parseInt(q.getAttribute("data-right"), 10);
-        q.classList.add("answered");
-        $$("input", q).forEach(function (inp) {
-          inp.disabled = true;
-          var v = parseInt(inp.value, 10);
-          if (v === parseInt(q.getAttribute("data-right"), 10)) inp.closest(".opt").classList.add("right");
-          else if (v === pick) inp.closest(".opt").classList.add("wrong");
-        });
-        var fb = $(".feedback", q);
-        fb.textContent = (ok ? "Correct. " : "Not quite. ") + fb.getAttribute("data-why");
-        fb.className = "feedback show " + (ok ? "ok" : "no");
-        answered++; if (ok) right++;
-        qcount.textContent = answered + " of " + qs.length + " answered";
-        setBar(qbar, pct(answered, qs.length));
-        if (answered === qs.length) {
-          var p = pct(right, qs.length), pass = right >= 4;
-          setRing($("#qring"), p);
-          $("#score-title").textContent = "You scored " + right + " of " + qs.length;
-          $("#score-text").textContent = pass ? "Recognizing Risk is complete. Your progress has been updated." : "Score 4 or more to complete the module. Review the lesson and try again.";
-          if (pass) { done.add(D.quizId); done.add(D.current); save(done); render(); }
-          score.classList.add("show");
-          score.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+    var answer = function (q, pick, restoring) {
+      if (q.classList.contains("answered")) return;
+      var want = parseInt(q.getAttribute("data-right"), 10), ok = pick === want;
+      q.classList.add("answered");
+      $$("input", q).forEach(function (inp) {
+        inp.disabled = true;
+        var v = parseInt(inp.value, 10);
+        if (v === pick) inp.checked = true;
+        if (v === want) inp.closest(".opt").classList.add("right");
+        else if (v === pick) inp.closest(".opt").classList.add("wrong");
       });
+      var fb = $(".feedback", q);
+      fb.textContent = (ok ? "Correct. " : "Not quite. ") + fb.getAttribute("data-why");
+      fb.className = "feedback show " + (ok ? "ok" : "no");
+      answered++; if (ok) right++;
+      picks[q.getAttribute("data-q")] = pick;
+      try { localStorage.setItem(QK, JSON.stringify(picks)); } catch (e) {}
+      qcount.textContent = answered + " of " + qs.length + " answered";
+      setBar(qbar, pct(answered, qs.length));
+      if (answered === qs.length) {
+        var p = pct(right, qs.length), pass = right >= 4;
+        setRing($("#qring"), p);
+        $("#score-title").textContent = "You scored " + right + " of " + qs.length;
+        $("#score-text").textContent = pass ? "Recognizing Risk is complete. Your progress has been updated." : "Score 4 or more to complete the module. Review the lesson and try again.";
+        if (pass) { done.add(D.quizId); done.add(D.current); save(done); render(); }
+        score.classList.add("show");
+        if (!restoring) score.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    };
+    qs.forEach(function (q) {
+      q.addEventListener("change", function (ev) { answer(q, parseInt(ev.target.value, 10), false); });
     });
+    try {
+      var prev = JSON.parse(localStorage.getItem(QK) || "{}");
+      qs.forEach(function (q) { var k = q.getAttribute("data-q"); if (prev[k] !== undefined) answer(q, prev[k], true); });
+    } catch (e) {}
     $("#retake").addEventListener("click", function () {
-      answered = 0; right = 0;
+      answered = 0; right = 0; picks = {};
+      try { localStorage.removeItem(QK); } catch (e) {}
       qs.forEach(function (q) {
         q.classList.remove("answered");
         $$("input", q).forEach(function (inp) { inp.disabled = false; inp.checked = false; inp.closest(".opt").classList.remove("right", "wrong"); });

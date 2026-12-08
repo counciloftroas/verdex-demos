@@ -341,7 +341,7 @@ button { font: inherit; }
 /* ---------- Admin ---------- */
 .admin-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s6); margin-top: var(--s6); }
 .chart svg { width: 100%; height: auto; display: block; margin-top: var(--s4); }
-.chart text { font-family: var(--sans); font-size: 13px; fill: var(--muted); }
+.chart text { font-family: var(--sans); font-size: 15px; fill: var(--muted); }
 .chart .lbl { font-size: 14px; fill: var(--ink); font-weight: 600; }
 .legend { display: flex; gap: var(--s4); font-size: 14px; color: var(--muted); margin-top: var(--s3); flex-wrap: wrap; }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
@@ -446,3 +446,24 @@ tbody tr:hover { background: #fafbfc; }
 }
 .powered.light { color: var(--muted); padding: 0; }
 .powered.light b { color: var(--ink); }
+
+/* Admin roster on phones: each learner becomes a compact card instead of a clipped table */
+.avatar { flex: none; }
+@media (max-width: 640px) {
+  .toolbar { padding: var(--s4); }
+  .toolbar .search { flex-basis: 100%; min-width: 0; }
+  .toolbar > label:not(.search) { flex: 1 1 0; min-width: 0; }
+  .toolbar select { width: 100%; }
+  .toolbar .count { flex-basis: 100%; }
+  .table-wrap table, .table-wrap tbody { display: block; }
+  .table-wrap thead { display: none; }
+  .table-wrap tbody tr { display: grid; grid-template-columns: 1fr auto; gap: var(--s2) var(--s3); padding: var(--s4); border-bottom: 1px solid var(--border); }
+  .table-wrap tbody tr:last-child { border-bottom: 0; }
+  .table-wrap td { display: block; padding: 0; border: 0; }
+  .table-wrap td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .table-wrap td:nth-child(6) { grid-column: 2; grid-row: 1; align-self: start; }
+  .table-wrap td:nth-child(2) { grid-column: 1 / -1; font-size: 14px; color: var(--muted); padding-left: 48px; }
+  .table-wrap td:nth-child(4) { grid-column: 1 / -1; padding-left: 48px; }
+  .table-wrap .prog-cell { min-width: 0; }
+  .table-wrap td.hide-sm { display: none; }
+}
