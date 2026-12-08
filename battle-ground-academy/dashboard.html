@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dashboard · Battle Ground Academy Learning</title>
+<link rel="icon" href="assets/logo-square.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app" data-page="dashboard">
+  <div class="main"><div class="wrap">
+    <div class="page-head">
+      <div>
+        <h1 id="hi">Good morning, Avery</h1>
+        <p>You are in Customer Discovery this week. Your team’s interview guide is due Thursday.</p>
+      </div>
+    </div>
+
+    <div class="hello">
+      <a class="card resume" id="resume" href="lesson.html" style="text-decoration:none;color:inherit"></a>
+      <section class="card overall" id="overall" aria-label="Overall progress"></section>
+    </div>
+
+    <div class="grid g-stats" id="stats" style="margin-bottom:24px"></div>
+
+    <div class="two">
+      <section>
+        <div class="sec-title"><h2>My courses</h2><a href="catalog.html">Course catalog</a></div>
+        <div class="card flush courses-list" id="courses"></div>
+      </section>
+      <section>
+        <div class="sec-title"><h2>Coming up</h2></div>
+        <div class="card"><ul class="plain up" id="up"></ul></div>
+      </section>
+    </div>
+
+    <section style="margin-top:24px">
+      <div class="sec-title"><h2>Capstone Team 4</h2><a href="course-ame.html#m3">Module 3 discussion</a></div>
+      <div class="card">
+        <ul class="plain disc" id="disc"></ul>
+        <form class="reply" id="reply"><label class="sr" for="msg">Reply to your team</label><input id="msg" placeholder="Reply to your team" autocomplete="off"><button class="btn btn-primary" type="submit">Post</button></form>
+      </div>
+    </section>
+  </div></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var D = BGA, S = BGAStore, ame = S.course('ame');
+  var h = new Date().getHours();
+  document.getElementById('hi').textContent = (h < 12 ? 'Good morning, ' : h < 17 ? 'Good afternoon, ' : 'Good evening, ') + D.learner.first;
+
+  var nx = S.nextLesson(ame) || { mi: 8, li: 3 };
+  var mp = S.modPct(ame, nx.mi);
+  document.getElementById('resume').innerHTML =
+    '<div class="ph"><img src="assets/img/atrium.jpg" alt=""></div><div class="body">' +
+    '<span class="meta">Continue where you left off · ' + ame.short + '</span>' +
+    '<h2>' + S.esc(ame.modules[nx.mi].l[nx.li]) + '</h2>' +
+    '<span class="meta">Module ' + (nx.mi + 1) + ': ' + S.esc(ame.modules[nx.mi].t) + ' · 14 min read</span>' +
+    '<div class="row">' + BGABar(mp.pct) + '<span class="small muted">' + mp.n + '/' + mp.of + '</span><span class="btn btn-primary">Resume</span></div></div>';
+
+  var all = D.courses.reduce(function (a, c) { var p = S.coursePct(c); a.n += p.n; a.of += p.of; return a; }, { n: 0, of: 0 });
+  var cp = S.coursePct(ame);
+  document.getElementById('overall').innerHTML =
+    '<h3>Capstone progress</h3><div class="top dark">' + BGARing(cp.pct, 88, 8) +
+    '<p>' + cp.n + ' of ' + cp.of + ' lessons in Applied Models of Economics. Semester 1 closes with your solution set for your partner start-up.</p></div>' +
+    '<dl><div><dt>Lessons done</dt><dd>' + all.n + '</dd></div><div><dt>Reflections</dt><dd id="refl">7</dd></div><div><dt>Avg. check</dt><dd>92%</dd></div></dl>';
+  try { if (localStorage.getItem('bga-demo-reflection')) document.getElementById('refl').textContent = '8'; } catch (e) {}
+
+  var stats = [['Courses enrolled', D.courses.length, false], ['Modules complete', D.courses.reduce(function (a, c) { return a + c.modules.filter(function (_, i) { return S.modPct(c, i).pct === 100; }).length; }, 0), true], ['Mentor sessions', '3', false], ['Pitch competition', 'Spring', false]];
+  document.getElementById('stats').innerHTML = stats.map(function (s) {
+    return '<div class="card stat"><span class="lab">' + s[0] + '</span><span class="val">' + s[1] + '</span><span class="rule' + (s[2] ? ' on' : '') + '"></span></div>';
+  }).join('');
+
+  document.getElementById('courses').innerHTML = D.courses.map(function (c) {
+    var p = S.coursePct(c);
+    return '<a class="cl-item" href="course-' + c.id + '.html"><img src="' + c.img + '" alt=""><div><h3>' + S.esc(c.title) + '</h3>' + BGABar(p.pct, 'thin') + '</div><span class="pct">' + (p.pct === 100 ? '<span class="pill ok">Done</span>' : p.pct + '%') + '</span></a>';
+  }).join('');
+
+  document.getElementById('up').innerHTML = D.upcoming.map(function (u) {
+    var p = u.d.split(' ');
+    return '<li><div class="date"><span>' + p[0] + '</span><b>' + p[1] + '</b></div><div><h3>' + S.esc(u.t) + '</h3><p>' + S.esc(u.s) + '</p></div></li>';
+  }).join('');
+
+  var disc = document.getElementById('disc');
+  function row(m) { return '<li><span class="av">' + m.i + '</span><div><div class="who">' + S.esc(m.n) + '<span>' + m.when + '</span></div><p>' + S.esc(m.t) + '</p></div></li>'; }
+  disc.innerHTML = D.discussion.map(row).join('');
+  document.getElementById('reply').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = document.getElementById('msg').value.trim(); if (!v) return;
+    disc.insertAdjacentHTML('afterbegin', row({ n: D.learner.name, i: D.learner.initials, when: 'now', t: v }));
+    document.getElementById('msg').value = '';
+  });
+});
+</script>
+</body>
+</html>

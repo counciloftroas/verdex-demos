@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Roster and progress · Battle Ground Academy Learning</title>
+<link rel="icon" href="assets/logo-square.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app" data-page="admin">
+  <div class="main"><div class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>Roster and progress</h1>
+        <p>Entrepreneurial Leadership learners across the capstone, Marketing for Entrepreneurs and internship prep. Sample data.</p>
+      </div>
+      <a class="btn btn-ghost" href="#" id="export">Export CSV</a>
+    </div>
+
+    <div class="grid g-stats" id="stats" style="margin-bottom:24px"></div>
+
+    <div class="adm-two">
+      <section class="card chart">
+        <div class="sec-title"><h2>Average completion by cohort</h2></div>
+        <div id="chart"></div>
+      </section>
+      <section class="card">
+        <div class="sec-title"><h2>Needs a check-in</h2></div>
+        <ul class="plain up" id="attn"></ul>
+      </section>
+    </div>
+
+    <section class="card flush">
+      <div class="toolbar">
+        <label class="search"><span class="sr">Search learners</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search by name or cohort"></label>
+        <label><span class="sr">Course</span><select id="fc"><option value="">All courses</option></select></label>
+        <label><span class="sr">Status</span><select id="fs"><option value="">All statuses</option><option>On track</option><option>Behind</option><option>Needs check-in</option><option>Complete</option></select></label>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Learner</th><th class="hide-sm">Cohort</th><th>Progress</th><th class="hide-sm">Last active</th><th>Status</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty">No learners match that search. <a href="#" id="clear">Clear filters</a></div>
+    </section>
+  </div></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var S = BGAStore, R = BGA.roster;
+  var tone = { 'On track': 'ok', 'Behind': 'warn', 'Needs check-in': 'bad', 'Complete': 'info' };
+  function ini(n) { return n.split(' ').map(function (w) { return w[0]; }).join(''); }
+  var avg = Math.round(R.reduce(function (a, r) { return a + r.p; }, 0) / R.length);
+  var stats = [['Active learners', R.length, false], ['Average progress', avg + '%', true], ['On track', R.filter(function (r) { return r.s === 'On track' || r.s === 'Complete'; }).length, false], ['Need a check-in', R.filter(function (r) { return r.s === 'Needs check-in' || r.s === 'Behind'; }).length, false]];
+  document.getElementById('stats').innerHTML = stats.map(function (s) {
+    return '<div class="card stat"><span class="lab">' + s[0] + '</span><span class="val">' + s[1] + '</span><span class="rule' + (s[2] ? ' on' : '') + '"></span></div>';
+  }).join('');
+
+  /* chart: inline SVG horizontal bars */
+  var groups = {};
+  R.forEach(function (r) { (groups[r.c] = groups[r.c] || []).push(r.p); });
+  var keys = Object.keys(groups).sort();
+  var W = Math.max(300, Math.min(640, document.getElementById('chart').clientWidth || 560));
+  var narrow = W < 420, rowH = narrow ? 56 : 44, left = narrow ? 0 : 150, right = 44, H = keys.length * rowH + 28;
+  var span = W - left - right;
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Average completion by cohort">';
+  (narrow ? [0, 50, 100] : [0, 25, 50, 75, 100]).forEach(function (t) {
+    var x = left + span * t / 100;
+    svg += '<line x1="' + x + '" x2="' + x + '" y1="0" y2="' + (H - 24) + '" stroke="#e5e8ef"/><text x="' + x + '" y="' + (H - 6) + '" text-anchor="' + (t === 0 ? 'start' : t === 100 ? 'end' : 'middle') + '">' + t + '%</text>';
+  });
+  keys.forEach(function (k, i) {
+    var v = Math.round(groups[k].reduce(function (a, b) { return a + b; }, 0) / groups[k].length);
+    var y = i * rowH + (narrow ? 24 : 10), w = span * v / 100;
+    var col = k.indexOf('Capstone') === 0 ? '#18308b' : k.indexOf('Marketing') === 0 ? '#071240' : '#e75214';
+    svg += '<text class="lbl" x="' + (narrow ? 0 : 0) + '" y="' + (narrow ? y - 6 : y + 17) + '">' + k + '</text>' +
+      '<rect x="' + left + '" y="' + y + '" width="' + w + '" height="' + (narrow ? 18 : 24) + '" rx="6" fill="' + col + '"/>' +
+      '<text x="' + (left + w + 8) + '" y="' + (y + (narrow ? 14 : 17)) + '" class="lbl">' + v + '%</text>';
+  });
+  document.getElementById('chart').innerHTML = svg + '</svg><div class="legend"><span><i style="background:#18308b"></i>Capstone</span><span><i style="background:#071240"></i>Marketing</span><span><i style="background:#e75214"></i>Internship prep</span></div>';
+
+  document.getElementById('attn').innerHTML = R.filter(function (r) { return r.s === 'Needs check-in' || r.s === 'Behind'; }).map(function (r) {
+    return '<li style="grid-template-columns:36px 1fr auto"><span class="av">' + ini(r.n) + '</span><div><h3>' + r.n + '</h3><p>' + r.c + ' · last active ' + r.last.toLowerCase() + '</p></div><span class="pill ' + tone[r.s] + '">' + r.p + '%</span></li>';
+  }).join('');
+
+  var fc = document.getElementById('fc');
+  BGA.courses.forEach(function (c) { fc.insertAdjacentHTML('beforeend', '<option value="' + c.id + '">' + c.title + '</option>'); });
+  var q = document.getElementById('q'), fs = document.getElementById('fs');
+  function draw() {
+    var term = q.value.trim().toLowerCase();
+    var list = R.filter(function (r) {
+      return (!term || (r.n + ' ' + r.c).toLowerCase().indexOf(term) > -1) && (!fc.value || r.course === fc.value) && (!fs.value || r.s === fs.value);
+    });
+    document.getElementById('rows').innerHTML = list.map(function (r) {
+      return '<tr><td><span class="person"><span class="av">' + ini(r.n) + '</span><span>' + r.n + '<span class="small muted sub-course" style="display:block;font-weight:400">' + S.course(r.course).title + '</span></span></span></td>' +
+        '<td class="hide-sm">' + r.c + '</td><td><div class="pp">' + BGABar(r.p, 'thin') + '<span>' + r.p + '%</span></div></td><td class="hide-sm">' + r.last + '</td><td><span class="pill ' + tone[r.s] + '">' + r.s + '</span></td></tr>';
+    }).join('');
+    document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+  }
+  [q, fc, fs].forEach(function (el) { el.addEventListener('input', draw); });
+  document.getElementById('clear').addEventListener('click', function (e) { e.preventDefault(); q.value = ''; fc.value = ''; fs.value = ''; draw(); });
+  document.getElementById('export').addEventListener('click', function (e) {
+    e.preventDefault();
+    var csv = 'Learner,Cohort,Course,Progress,Last active,Status\n' + R.map(function (r) { return [r.n, r.c, S.course(r.course).title, r.p + '%', r.last, r.s].join(','); }).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'bga-el-roster-sample.csv'; a.click();
+  });
+  draw();
+});
+</script>
+</body>
+</html>

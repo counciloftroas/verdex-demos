@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Courses · Family Church in The Farms Learning</title>
+<link rel="icon" href="assets/fc-icon.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body data-page="catalog">
+<main class="content" id="main">
+  <div class="page-head">
+    <div>
+      <h1>Courses</h1>
+      <p>Pathways for every next step at Family Church in The Farms, from First Connection to the residency.</p>
+    </div>
+  </div>
+  <div class="catalog" id="catalog"></div>
+</main>
+<script>
+FC.page = function () {
+  document.getElementById("catalog").innerHTML = FC.courses.map(function (c) {
+    var s = FC.courseStats(c);
+    return '<a class="card ccard" href="course-' + c.id + '.html" style="color:inherit">' +
+      '<div class="ph" style="background-image:url(\'' + c.photo + '\')"></div>' +
+      '<div class="body"><h2>' + c.title + '</h2><span class="audience">' + c.audience + '</span><p>' + c.desc + '</p>' +
+      '<div class="facts"><span>' + c.modules.length + ' modules</span><span>' + FC.lessonCount(c) + ' lessons</span><span>' + c.length + ' · ' + c.hours + '</span></div>' +
+      '<div class="foot-row">' + FC.bar(s.pct, c.short + " progress") + '<b>' + s.pct + '%</b></div></div></a>';
+  }).join("");
+};
+</script>
+</body>
+</html>

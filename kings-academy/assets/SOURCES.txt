@@ -1,0 +1,18 @@
+Image sources (downloaded 2026-12-08 from The King's Academy / The King's Online Academy websites; Finalsite CDN)
+
+campus-aerial.jpg  <-  https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1763561004/tkanet/depuhqkx3msywdx5k3dd/campus.jpg
+student-laptop.jpg  <-  https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1665678846/tkanet/amtn2kexf3flpgxry42p/Main3.jpg
+student-study.jpg  <-  https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1668173991/tkanet/eux9hr1fkftzns6nv9gb/Spiritual-5.jpg
+premed-anatomy.jpg  <-  https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1665678853/tkanet/s3u1jn7opdypnnwgehay/POD4.jpg
+student-book.jpg  <-  https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1665678895/tkanet/hhjld53qg6tmxi1qeonk/Academics3.jpg
+students-collab.jpg  <-  https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1666284644/tkanet/vb64w68jmmwa3p0skbfd/ILP17106-NoLogo.jpg
+students-cheer.jpg  <-  https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_4/v1763561005/tkanet/q6zkivyvn0x7mhakuezq/journey.jpg
+  (campus-aerial.jpg and students-cheer.jpg appear on https://www.tka.net/ ; the other five appear on https://www.kingsonlineacademy.com/ )
+
+tka-logo-white.svg  <-  https://resources.finalsite.net/images/v1763560625/tkanet/beyvbfdixukaye8loxjb/logo.svg (header logo on https://www.tka.net/)
+tka-logo-navy.svg   <-  same file, white fills recoloured to TKA navy #003882 for light backgrounds
+koa-logo-white.png  <-  https://resources.finalsite.net/images/f_auto,q_auto/v1666267451/tkanet/mu7lazrt52hrz9k3wy3v/TheKingsOnlineAcademylogo-whitev1.png (https://www.kingsonlineacademy.com/)
+
+Fonts (Google Fonts, the same families tka.net's theme CSS imports, OFL):
+fonts/EBGaramond-var.woff2, fonts/EBGaramond-italic-var.woff2, fonts/SpecialGothicCondensedOne.woff2  <-  https://fonts.googleapis.com/css2?family=EB+Garamond&family=Special+Gothic+Condensed+One (latin subset)
+favicon.ico  <-  https://resources.finalsite.net/images/v1766563294/tkanet/eupjz9s55guldjetj7gm/favicon.ico (tka.net favicon)

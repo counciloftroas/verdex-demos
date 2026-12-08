@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lesson check · Battle Ground Academy Learning</title>
+<link rel="icon" href="assets/logo-square.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app" data-page="quiz">
+  <div class="main"><div class="wrap">
+    <div class="quiz">
+      <div class="crumb"><a href="course-ame.html">Applied Models of Economics Honors</a> / <a href="lesson.html">Interview questions that don’t lead</a></div>
+      <div class="page-head"><div><h1>Lesson check</h1><p>Five questions on writing interview questions that don’t lead. You get feedback on each answer as you go.</p></div></div>
+      <div id="qs"></div>
+      <div class="card score-bar"><div class="score" id="score"></div></div>
+    </div>
+  </div></div>
+</div>
+<script>
+var QUIZ = [
+  { q: 'Your team wants to know whether students struggle to track assignment deadlines. Which question is least likely to lead the person you’re interviewing?',
+    o: ['Would you use an app that reminds you about deadlines?', 'Tell me about the last time you missed or nearly missed a deadline.', 'Don’t you think reminders would make school easier?', 'How much would you pay for deadline reminders?'],
+    a: 1, why: 'It asks about a real past event. The others invite a polite yes or ask the person to predict their future behavior.' },
+  { q: 'Why does the lesson recommend asking about past behavior rather than future intentions?',
+    o: ['Past behavior is easier to write down', 'People report what they did more accurately than they predict what they will do', 'Founders only care about historical data', 'Future questions take too long to answer'],
+    a: 1, why: 'People are good reporters of what they did and poor predictors of what they will do.' },
+  { q: 'When should your team describe its own solution in a customer interview?',
+    o: ['In the first minute, so the person has context', 'Halfway through, once they are comfortable', 'At the end, if at all, after you understand the problem', 'Never mention the problem, only the solution'],
+    a: 2, why: 'Once you pitch, the interview becomes a sales call. Learn the problem first.' },
+  { q: 'Two teammates run an interview together. What is the second person’s main job?',
+    o: ['Ask follow-up questions whenever there is a pause', 'Write down the person’s exact words', 'Present the business model canvas', 'Time the interview'],
+    a: 1, why: 'One asks, one writes. Exact words are evidence; summaries quietly add your own bias.' },
+  { q: 'After a week of interviews, the evidence contradicts one of your team’s key hypotheses. What is the best next step?',
+    o: ['Keep interviewing until someone agrees with the hypothesis', 'Leave that result out of the presentation to your founder', 'Record what you learned, adjust the hypothesis and rewrite your next questions', 'Switch to an online survey instead'],
+    a: 2, why: 'A disproven hypothesis is a result. Fall forward: record it, adjust, and test again.' }
+];
+document.addEventListener('DOMContentLoaded', function () {
+  var S = BGAStore, box = document.getElementById('qs'), answered = 0, right = 0;
+  box.innerHTML = QUIZ.map(function (q, qi) {
+    return '<section class="card q" aria-labelledby="q' + qi + '"><span class="n">Question ' + (qi + 1) + ' of ' + QUIZ.length + '</span><h3 id="q' + qi + '">' + S.esc(q.q) + '</h3><div class="opts">' +
+      q.o.map(function (o, oi) { return '<button type="button" class="opt" data-q="' + qi + '" data-o="' + oi + '"><span class="k">' + 'ABCD'[oi] + '</span><span>' + S.esc(o) + '</span></button>'; }).join('') +
+      '</div><div class="fb" id="fb' + qi + '" hidden aria-live="polite"></div></section>';
+  }).join('');
+  function score() {
+    var el = document.getElementById('score');
+    if (answered < QUIZ.length) {
+      el.innerHTML = BGARing(Math.round(answered / QUIZ.length * 100), 56, 6) + '<div><b style="color:var(--heading)">' + answered + ' of ' + QUIZ.length + ' answered</b><div class="small muted">' + right + ' correct so far</div></div>';
+      return;
+    }
+    var pct = Math.round(right / QUIZ.length * 100);
+    try { localStorage.setItem('bga-demo-quiz', String(pct)); } catch (e) {}
+    el.innerHTML = BGARing(pct, 56, 6) + '<div style="flex:1"><b style="color:var(--heading)">You scored ' + right + ' of ' + QUIZ.length + '</b><div class="small muted">' + (pct >= 80 ? 'Ready for your team’s interview guide.' : 'Review the lesson, then try again.') + '</div></div>' +
+      '<button class="btn btn-ghost" type="button" id="retry">Try again</button><a class="btn btn-primary hide-xs" href="course-ame.html#m3">Back to module</a>';
+    document.getElementById('retry').onclick = function () { location.reload(); };
+  }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    var qi = +b.dataset.q, oi = +b.dataset.o, q = QUIZ[qi];
+    var opts = box.querySelectorAll('.opt[data-q="' + qi + '"]');
+    opts.forEach(function (x) { x.disabled = true; });
+    opts[q.a].classList.add('right');
+    if (oi !== q.a) b.classList.add('wrong'); else right++;
+    answered++;
+    var fb = document.getElementById('fb' + qi);
+    fb.hidden = false;
+    fb.innerHTML = '<b>' + (oi === q.a ? 'Correct.' : 'Not quite.') + '</b> ' + S.esc(q.why);
+    score();
+  });
+  score();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Battle Ground Academy Learning</title>
+<link rel="icon" href="assets/logo-square.png">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  body{background:var(--surface)}
+  .land{display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh}
+  .land-ph{position:relative;background:var(--navy)}
+  .land-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .land-ph .cap{position:absolute;left:32px;bottom:32px;right:32px;color:#fff;font-size:14px;background:rgba(7,18,64,.72);border-radius:var(--r-md);padding:12px 16px;max-width:440px;line-height:1.5}
+  .land-main{display:flex;flex-direction:column;padding:48px 64px}
+  .land-form{margin:auto 0;max-width:400px;width:100%}
+  .land-form img.logo{height:72px;width:auto;margin-bottom:32px}
+  .land-form h1{font-size:40px;margin-bottom:12px}
+  .land-form .intro{color:var(--muted);margin-bottom:32px}
+  .field{display:block;margin-bottom:16px}
+  .field span{display:block;font-size:14px;font-weight:500;color:var(--heading);margin-bottom:8px}
+  .field input{width:100%;min-height:48px;border:1px solid var(--border-strong);border-radius:var(--r-md);padding:0 16px;font:inherit;color:var(--muted);background:var(--surface-muted)}
+  .land-form .btn{width:100%;min-height:52px;font-size:15px;margin-top:8px}
+  .note{margin-top:24px;font-size:14px;color:var(--muted);line-height:1.6}
+  .land-foot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted);padding-top:32px;border-top:1px solid var(--border)}
+  .land-foot a{color:var(--heading);font-weight:500}
+  .land-foot .pw{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-weight:400}
+  .land-foot .pw img{width:18px;opacity:.8}
+  @media (max-width:900px){
+    .land{grid-template-columns:1fr;grid-template-rows:240px auto}
+    .land-ph .cap{display:none}
+    .land-main{padding:32px 20px}
+    .land-form{margin:0 0 40px}
+    .land-form img.logo{height:56px;margin-bottom:24px}
+    .land-form h1{font-size:32px}
+  }
+</style>
+</head>
+<body>
+<div class="land">
+  <div class="land-ph">
+    <img src="assets/img/campus-building.jpg" alt="The Center for Arts and Entrepreneurship at Battle Ground Academy">
+  </div>
+  <main class="land-main">
+    <div class="land-form">
+      <img class="logo" src="assets/logo-navy.svg" alt="Battle Ground Academy">
+      <h1>Battle Ground Academy Learning</h1>
+      <p class="intro">Courses, capstone work and internship prep for the Entrepreneurial Leadership program, in one place.</p>
+      <form action="dashboard.html" method="get">
+        <label class="field"><span>School email</span><input type="text" value="avery.collins (sample)" disabled></label>
+        <label class="field"><span>Password</span><input type="password" value="demodemo" disabled></label>
+        <button class="btn btn-primary" type="submit">Enter demo</button>
+      </form>
+      <p class="note">A working demo built by Verdex for Battle Ground Academy. All learner data is sample data.</p>
+    </div>
+    <div class="land-foot">
+      <span><a href="mailto:rick@verdex.life?subject=Battle%20Ground%20Academy%20LMS%20walkthrough">Book a 15-minute walkthrough</a><br>Rick Preato, Verdex · <a href="mailto:rick@verdex.life?subject=Battle%20Ground%20Academy%20LMS%20walkthrough">rick@verdex.life</a> · <a href="tel:+15613399273">(561) 339-9273</a></span>
+      <a class="pw" href="https://www.verdex.life/lms" rel="noopener"><img src="assets/verdex-mark.svg" alt="">Powered by Verdex</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>

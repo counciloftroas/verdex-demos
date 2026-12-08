@@ -1,0 +1,25 @@
+Image sources: all downloaded from ministryleadership.org on 2026-12-08, then resized and recompressed locally. No other edits.
+
+img/mlc-logo-white.png      https://ministryleadership.org/wp-content/uploads/2025/03/MLC_LOGO_Storm_White.png
+                            (site header logo: Storm-blue mark with white wordmark; every page of ministryleadership.org)
+img/mlc-mark.png            https://ministryleadership.org/wp-content/uploads/2025/04/cropped-MLC-Favicon-2.png
+                            (site favicon, the "M" mark)
+img/mlc-logo-square.jpg     https://ministryleadership.org/wp-content/uploads/2025/04/MLC-Logo-Square.jpg
+                            (home page og:image; kept for reference, not shown in the demo)
+img/senior-leaders.jpg      https://ministryleadership.org/wp-content/uploads/2026/04/MS-hero-image.jpg
+                            (from https://ministryleadership.org/church-strategic-planning/)
+img/brainstorming.jpg       https://ministryleadership.org/wp-content/uploads/2025/07/brainstorming-800x800-1.jpg
+                            (from https://ministryleadership.org/ministry-leadership-workshops/)
+img/certificate-cohort.jpg  https://ministryleadership.org/wp-content/uploads/2025/08/certificate-students-together.jpg
+                            (from https://ministryleadership.org/certificate-in-youth-and-childrens-ministry/)
+img/class-sanctuary.jpg     https://ministryleadership.org/wp-content/uploads/2025/08/DSC_0771-scaled.jpg
+                            (from https://ministryleadership.org/lead-next-conference/)
+img/conference-tables.jpg   https://ministryleadership.org/wp-content/uploads/2025/04/IMG_4405.jpg
+                            (from https://ministryleadership.org/lead-next-conference/)
+
+img/verdex-mark.svg         Verdex LMS app icon, from the Verdex site source (_ref/verdex-v2/lms/icon.svg)
+
+Fonts
+fonts/montserrat-latin.woff2  Montserrat, Google Fonts (OFL). MLC's real body and UI font.
+fonts/fraunces-latin.woff2    Fraunces, Google Fonts (OFL). Stands in for MLC's heading font Larken, which is an
+                              Adobe Fonts (Typekit) font and can't be redistributed.

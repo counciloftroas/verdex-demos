@@ -1,0 +1,22 @@
+Every asset below was downloaded from The Journey Church website (https://www.tjclive.com) on 2026-12-08.
+
+Photos (site/assets/img/), downloaded at 1600px and re-saved at JPEG quality 78:
+connect-group.jpg     https://www.tjclive.com/images/r/2024_tjc_lifegroup-40/l1600x1600/2024_tjc_lifegroup-40.jpg  (home page, Groups tile)
+mdwk-class.jpg        https://www.tjclive.com/images/r/dsc04689/l1600x1600/dsc04689.jpg  (home page, MDWK tile)
+study-notes.jpg       https://www.tjclive.com/images/r/dsc04950/l1600x1600/dsc04950.jpg  (home page, TJC Equip Study tile)
+worship.jpg           https://www.tjclive.com/images/r/dsc03476/l1600x1600/dsc03476.jpg  (home page, section background)
+lobby.jpg             https://www.tjclive.com/images/r/dsc00976/l1600x1600/dsc00976.jpg  (home page, section background)
+table-discussion.jpg  https://www.tjclive.com/images/r/dsc00603-2/l1600x1600/dsc00603-2.jpg  (home page, TJC Women tile)
+fellowship-hall.jpg   https://www.tjclive.com/images/r/dsc01852/l1600x1600/dsc01852.jpg  (home page, Re|engage tile)
+students.jpg          https://www.tjclive.com/images/r/2025_tjc_ac_sat-251/l1600x1600/2025_tjc_ac_sat-251.jpg  (home page, TJC Students tile)
+
+Logos (site/assets/):
+tjc-mark-white.svg      https://www.tjclive.com/files/uploads/logomark-2.svg  (unchanged)
+tjc-mark-dark.svg       same file, fill and stroke changed from #fff to #434341
+tjc-wordmark-white.svg  https://www.tjclive.com/files/uploads/welcomelogo.svg  (unchanged)
+tjc-wordmark-dark.svg   same file, fill changed from #fff to #434341
+favicon-32.png          https://www.tjclive.com/favicon/favicon-32x32.png?v=1.51
+
+Fonts (site/assets/fonts/), latin subset woff2 files from Google Fonts:
+Oswald (the heading face tjclive.com uses)  https://fonts.googleapis.com/css2?family=Oswald
+Libre Franklin (loaded by tjclive.com; stands in for their Adobe face franklin-gothic-atf)  https://fonts.googleapis.com/css2?family=Libre+Franklin

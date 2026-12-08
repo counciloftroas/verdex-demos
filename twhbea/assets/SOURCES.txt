@@ -1,0 +1,19 @@
+All images were downloaded from twhbea.com (Tennessee Walking Horse Breeders' & Exhibitors' Association) on 2026-12-08 for use in a private sales demo. Photos were resized only; photographer watermarks are left intact.
+
+img/twhbea-logo.png        https://twhbea.com/wp-content/uploads/2021/04/TWHBEA_StoreRetina.png  (header logo, retina 2x)
+img/twhbea-logo-white.png  https://twhbea.com/wp-content/uploads/2021/08/TWHBEA-LOGO-WEB-ALLWHITE-600x185-1.png  (sticky header logo, white)
+img/favicon.png            https://twhbea.com/wp-content/uploads/2021/09/favicon.png
+img/pasture.jpg            https://twhbea.com/wp-content/uploads/2021/08/HomeSlider_SM-scaled.jpg  (home page slider)
+img/show-ring.jpg          https://twhbea.com/wp-content/uploads/2021/05/FlatShod.jpg  (home page, flat shod tile)
+img/judging.jpg            https://twhbea.com/wp-content/uploads/2021/06/Judging.jpg  (The Breed > Judging, Shoeing, Tack)
+img/trail-ride.jpg         https://twhbea.com/wp-content/uploads/2021/07/Trails.jpg  (Programs > TWHBEA Trails Program)
+img/trail-river.jpg        https://twhbea.com/wp-content/uploads/2021/08/trail_frontpage.jpg  (home page, trail tile)
+img/western.jpg            https://twhbea.com/wp-content/uploads/2021/08/Sport_frontpage.jpg  (home page, sport tile)
+img/gaits.jpg              https://twhbea.com/wp-content/uploads/2021/09/Gaits.jpg  (The Breed > Gaits)
+img/conformation.jpg       https://twhbea.com/wp-content/uploads/2021/07/Conformation_Charlie.jpg  (The Breed > Conformation)
+img/barn.jpg               https://twhbea.com/wp-content/uploads/2021/07/RidingInstructor.jpg  (Programs > Certified Instructor Programs)
+
+img/verdex-mark.svg        Verdex mark, from the Verdex site repo (_ref/verdex-v2/lms/icon.svg)
+
+fonts/PlayfairDisplay-latin.woff2  Google Fonts (OFL). twhbea.com loads Playfair Display from Google Fonts.
+fonts/OpenSans-latin.woff2         Google Fonts (OFL). twhbea.com's Avada theme sets Open Sans for body and headings.

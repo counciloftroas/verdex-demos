@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin roster · Family Church in The Farms Learning</title>
+<link rel="icon" href="assets/fc-icon.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body data-page="admin">
+<main class="content" id="main">
+  <div class="page-head">
+    <div>
+      <h1>Learners</h1>
+      <p>Everyone learning at Family Church in The Farms, across the residency, serve teams and First Connection.</p>
+    </div>
+    <button class="btn btn-ghost" type="button" id="export">Export CSV</button>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="admin-two">
+    <section class="card chart">
+      <div class="card-head"><h2>Completion by cohort</h2><span class="muted small">Average progress</span></div>
+      <div id="chart"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Needs a check-in</h2></div>
+      <ul class="list needs" id="needs"></ul>
+    </section>
+  </div>
+
+  <section class="card" id="roster">
+    <div class="card-head"><h2>Roster</h2><span class="muted small" id="shown"></span></div>
+    <div class="toolbar">
+      <label class="search"><span class="sr-only">Search learners</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search by name or cohort"></label>
+      <label><span class="sr-only">Cohort</span><select id="cohort"><option value="">All cohorts</option></select></label>
+      <label><span class="sr-only">Status</span><select id="status"><option value="">All statuses</option><option>On track</option><option>Behind</option><option>At risk</option><option>Completed</option></select></label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Learner</th><th scope="col">Cohort</th><th scope="col">Progress</th><th scope="col">Last active</th><th scope="col">Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>No learners match that search. <a href="#" id="clear">Clear filters</a></div>
+    </div>
+  </section>
+</main>
+<script>
+FC.page = function () {
+  var R = FC.roster.map(function (r) { return Object.assign({}, r); });
+  R[0].p = FC.courseStats(FC.course("residency")).pct;
+  var tones = ["", "sky", "cream"];
+  function ini(n) { return n.replace("&", "").split(/\s+/).filter(Boolean).map(function (w) { return w[0]; }).slice(0, 2).join(""); }
+  function pill(s) { return '<span class="pill ' + ({ "On track": "brand", "Completed": "ok", "Behind": "warn", "At risk": "risk" })[s] + '">' + s + "</span>"; }
+  var cohorts = []; R.forEach(function (r) { if (cohorts.indexOf(r.c) < 0) cohorts.push(r.c); });
+
+  var avg = Math.round(R.reduce(function (n, r) { return n + r.p; }, 0) / R.length);
+  var stats = [["Active learners", R.length, true], ["Average progress", avg + "%"], ["Completed", R.filter(function (r) { return r.s === "Completed"; }).length], ["Need a check-in", R.filter(function (r) { return r.s === "At risk" || r.s === "Behind"; }).length]];
+  document.getElementById("stats").innerHTML = stats.map(function (s) { return '<div class="card stat"><div class="label">' + s[0] + '</div><div class="value">' + s[1] + '</div><div class="rule' + (s[2] ? " on" : "") + '"></div></div>'; }).join("");
+
+  var sel = document.getElementById("cohort");
+  cohorts.forEach(function (c) { var o = document.createElement("option"); o.textContent = c; sel.appendChild(o); });
+
+  // Chart: average progress per cohort (inline SVG, laid out for the card's real width)
+  function chart() {
+    var el = document.getElementById("chart"), W = Math.max(280, el.clientWidth), narrow = W < 480;
+    var labelW = narrow ? 0 : 190, rowH = narrow ? 56 : 44, bw = W - labelW - 52, H = cohorts.length * rowH + 28;
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Average progress by cohort">';
+    [0, 50, 100].forEach(function (g) { var x = labelW + bw * g / 100; svg += '<line x1="' + x + '" x2="' + x + '" y1="0" y2="' + (H - 24) + '" stroke="#E3EAEC"/><text x="' + x + '" y="' + (H - 6) + '" text-anchor="' + (g === 0 ? "start" : g === 100 ? "end" : "middle") + '">' + g + "%</text>"; });
+    cohorts.forEach(function (c, i) {
+      var rows = R.filter(function (r) { return r.c === c; }), a = Math.round(rows.reduce(function (n, r) { return n + r.p; }, 0) / rows.length), y = i * rowH + 8;
+      var by = narrow ? y + 22 : y + 4;
+      svg += '<text x="0" y="' + (narrow ? y + 12 : y + 19) + '" fill="#33464D">' + c + "</text>";
+      svg += '<rect x="' + labelW + '" y="' + by + '" width="' + bw + '" height="20" rx="6" fill="#EEF3F4"/>';
+      svg += '<rect x="' + labelW + '" y="' + by + '" width="' + Math.max(8, bw * a / 100) + '" height="20" rx="6" fill="' + (a >= 75 ? "#2F7A5B" : "#194D61") + '"/>';
+      svg += '<text x="' + (labelW + bw + 10) + '" y="' + (by + 15) + '" fill="#0E2F3B" font-weight="600">' + a + "%</text>";
+    });
+    el.innerHTML = svg + '</svg><div class="legend"><span><i style="background:#194D61"></i>In progress</span><span><i style="background:#2F7A5B"></i>75% or more</span></div>';
+  }
+  chart();
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(chart, 150); });
+
+  document.getElementById("needs").innerHTML = R.filter(function (r) { return r.s === "At risk" || r.s === "Behind"; }).map(function (r, i) {
+    return '<li><span class="avatar sm ' + tones[i % 3] + '">' + ini(r.n) + '</span><div class="grow"><b>' + r.n + '</b><span class="muted">' + r.c + " · active " + r.a.toLowerCase() + '</span></div><a class="btn btn-ghost" style="min-height:36px;padding:0 14px" href="mailto:?subject=Checking%20in">Message</a></li>';
+  }).join("");
+
+  function draw() {
+    var q = document.getElementById("q").value.trim().toLowerCase(), c = sel.value, s = document.getElementById("status").value;
+    var list = R.filter(function (r) { return (!q || (r.n + " " + r.c).toLowerCase().indexOf(q) >= 0) && (!c || r.c === c) && (!s || r.s === s); });
+    document.getElementById("rows").innerHTML = list.map(function (r) {
+      var i = R.indexOf(r);
+      return '<tr><td><div class="person"><span class="avatar sm ' + tones[i % 3] + '">' + ini(r.n) + '</span><b>' + r.n + "</b></div></td><td>" + r.c +
+        '</td><td><div class="pbar">' + FC.bar(r.p, r.n + " progress") + '<span style="min-width:36px;text-align:right">' + r.p + "%</span></div></td><td>" + r.a + "</td><td>" + pill(r.s) + "</td></tr>";
+    }).join("");
+    document.getElementById("empty").hidden = list.length > 0;
+    document.getElementById("shown").textContent = list.length + " of " + R.length + " learners";
+  }
+  ["q", "cohort", "status"].forEach(function (id) { document.getElementById(id).addEventListener("input", draw); });
+  document.getElementById("clear").addEventListener("click", function (e) { e.preventDefault(); document.getElementById("q").value = ""; sel.value = ""; document.getElementById("status").value = ""; draw(); });
+  document.getElementById("export").addEventListener("click", function () {
+    var csv = "Learner,Cohort,Progress,Last active,Status\n" + R.map(function (r) { return ['"' + r.n + '"', '"' + r.c + '"', r.p + "%", r.a, r.s].join(","); }).join("\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "farms-learners-sample.csv"; a.click();
+  });
+  draw();
+};
+</script>
+</body>
+</html>

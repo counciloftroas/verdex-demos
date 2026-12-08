@@ -1,0 +1,36 @@
+Image sources, downloaded 2026-12-08 from pbday.org (files hosted on Finalsite's CDN).
+Photos were resized and re-encoded as JPEG for the demo. All rights belong to Palm Beach Day Academy.
+
+img/pbda-logo-white.png
+  file: https://resources.finalsite.net/images/v1679778782/pbdayorg/vkk7y7zytu4ijp78usmh/Frame30.png
+  page: https://www.pbday.org/ (site header logo)
+
+img/favicon.png
+  file: https://resources.finalsite.net/images/v1682700476/pbdayorg/smp36czishf5wuh4cdsl/favicon-32x321.png
+  page: https://www.pbday.org/ (favicon)
+
+img/innovation-lab-lower.jpg
+  file: https://resources.finalsite.net/images/v1686847360/pbdayorg/yrigqhd1lnjamprkdzaz/InnovationLabLowerCampus.jpg
+  page: https://www.pbday.org/academics/technology-innovation
+
+img/innovation-upper.jpg
+  file: https://resources.finalsite.net/images/v1692111398/pbdayorg/oud6pvm1tlaj5aphjhih/UpperCampusInnovation.png
+  page: https://www.pbday.org/academics/technology-innovation
+
+img/tech-lab-lower.jpg
+  file: https://resources.finalsite.net/images/v1686837223/pbdayorg/tn5fwasjutkqvdbxxsid/Technologyandinnovationwithsabugo.jpg
+  page: https://www.pbday.org/academics/technology-innovation
+
+img/secondary-school-trip.jpg
+  file: https://resources.finalsite.net/images/v1761927545/pbdayorg/q2yjjhhcrv6ntzcwrcuu/BoardingSchoolTrip.jpg
+  page: https://www.pbday.org/academics/upper-school
+
+img/flag-assembly.jpg
+  file: https://resources.finalsite.net/images/v1789578436/pbdayorg/p36tc0wvzgdzodnf7dcl/LowerSchoolFlagaAssembly.jpg
+  page: https://www.pbday.org/life-at-pbda/school-traditions
+
+img/verdex-mark.svg (inlined into each page as SVG; file kept as the source)
+  Verdex Fold mark from the Verdex site source (_ref/verdex-v2/lms/icon.svg), background tile removed.
+
+fonts/poppins-400.woff2, poppins-500.woff2, poppins-600.woff2
+  Poppins (SIL Open Font License) from Google Fonts, latin subset. pbday.org loads Poppins from fonts.googleapis.com/css?family=Poppins.

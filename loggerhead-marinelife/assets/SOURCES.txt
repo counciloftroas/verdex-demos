@@ -1,0 +1,20 @@
+Image and font sources for the Loggerhead Marinelife Center demo.
+All photos and logos were downloaded on 2026-12-08 from marinelife.org (served by its CDN eadn-wc02-10792656.nxedge.io).
+Photos were resized to 1600px on the long edge. Nothing else was changed.
+
+img/lmc-logo-white.png      https://eadn-wc02-10792656.nxedge.io/cdn/wp-content/uploads/2023/08/LMC-Logo-2022-White.png  (header/footer logo on marinelife.org)
+img/lmc-logo-on-curve.png   https://eadn-wc02-10792656.nxedge.io/cdn/wp-content/uploads/2022/05/Logo-on-curve.png  (home page)
+img/lmc-turtle-mark.png     https://eadn-wc02-10792656.nxedge.io/cdn/wp-content/uploads/2023/08/cropped-Favicon.png  (site favicon)
+img/campus-aerial.jpg       https://eadn-wc02-10792656.nxedge.io/cdn/wp-content/uploads/2023/08/LoggerheadMarineLifeCenter-aerial-crop.jpg  (https://marinelife.org/about/)
+img/hospital-visitors.jpg   https://eadn-wc02-10792656.nxedge.io/cdn/wp-content/uploads/2026/04/IMG_0476.jpg  (https://marinelife.org/field-trips-school-outreach/)
+img/patient-care.jpg        https://eadn-wc02-10792656.nxedge.io/cdn/wp-content/uploads/2026/08/DSC_4272.jpg  (https://marinelife.org/)
+img/rpi-training.jpg        https://eadn-wc02-10792656.nxedge.io/cdn/wp-content/uploads/2023/11/RPI-Trainingweb-1.jpg  (https://marinelife.org/conservation/responsible-pier-initiative/)
+img/pier-station.jpg        https://eadn-wc02-10792656.nxedge.io/cdn/wp-content/uploads/2023/09/RPI_header.jpg  (https://marinelife.org/conservation/responsible-pier-initiative/)
+img/underwater-cleanup.jpg  https://eadn-wc02-10792656.nxedge.io/cdn/wp-content/uploads/2023/11/Underwater-Cleanup-Valcrop.jpg  (https://marinelife.org/conservation/responsible-pier-initiative/)
+img/ocean-scholars.jpg      https://eadn-wc02-10792656.nxedge.io/cdn/wp-content/uploads/2025/12/OSI-Group-Beach.jpg  (https://marinelife.org/ocean-scholars/)
+img/loggerhead-beach.jpg    https://eadn-wc02-10792656.nxedge.io/cdn/wp-content/uploads/2022/12/DSC_8330-scaled-1.jpg  (https://marinelife.org/research/night-time-program/)
+
+img/verdex-mark.svg         Verdex LMS icon, from the Verdex site repo (verdex-v2/lms/icon.svg)
+
+fonts/lexend-latin.woff2    Lexend (variable, latin subset), Google Fonts: https://fonts.gstatic.com/s/lexend/v26/wlpwgwvFAVdoq2_v-6QU82RHaA.woff2
+                            marinelife.org sets body, buttons and headings in Lexend (fonts.googleapis.com/css?family=Lexend...).

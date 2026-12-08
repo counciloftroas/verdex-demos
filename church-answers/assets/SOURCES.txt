@@ -1,0 +1,19 @@
+Every image in site/assets was downloaded from churchanswers.com on 2026-12-08.
+
+church-answers-logo.png        https://churchanswers.com/wp-content/uploads/2024/05/Church-Answers-Logo-NLT-1.png
+                               (header logo; the "sponsored by the New Living Translation" line and NLT diamond were cropped out; resized to 900px wide)
+church-answers-logo-light.png  same source; the dark slate half (#44597a) recoloured to white for the navy sidebar
+church-answers-mark.png        https://churchanswers.com/wp-content/uploads/2020/05/cropped-ChurchAnswers_Logo_2020_mark_only-1.png (site icon; resized to 192px)
+
+img/small-group.jpg     https://churchanswers.com/wp-content/uploads/2023/10/Images-How-To-Lead-A-Healthy-Small-Group-.png  (course image, How To Lead A Healthy Small Group)
+img/safe-church.jpg     https://churchanswers.com/wp-content/uploads/2024/09/Safe-Church-Training-Images-1.png              (course image, Safe Church Training)
+img/revitalization.jpg  https://churchanswers.com/wp-content/uploads/2020/05/coaching-intensives.jpg                         (coaching page photo)
+img/pews.jpg            https://churchanswers.com/wp-content/uploads/2020/04/pews.jpg                                        (site photo)
+img/conference.jpg      https://churchanswers.com/wp-content/uploads/2019/01/the-climate-reality-project-349094-unsplash.jpg (site photo, originally Unsplash)
+img/online-course.jpg   https://churchanswers.com/wp-content/uploads/2021/05/video_course_med.jpg                           (site photo)
+img/coaching.jpg        https://churchanswers.com/wp-content/uploads/2020/04/church-ministry-coaching-e1586284897553.jpg     (coaching page photo)
+
+Fonts (site/assets/fonts) are Google Fonts, SIL Open Font License, downloaded from fonts.gstatic.com:
+bitter-latin.woff2               Bitter (variable), stand-in for Clarendon URW (Adobe Fonts, licensed, not downloadable)
+source-sans-3-latin.woff2        Source Sans 3 (variable), stand-in for Laca (Adobe Fonts)
+source-sans-3-italic-latin.woff2 Source Sans 3 Italic

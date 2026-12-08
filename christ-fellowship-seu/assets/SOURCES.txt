@@ -1,0 +1,18 @@
+Asset sources (fetched 2026-12-08 with curl)
+
+Logos
+cf-logo-ocean.svg        https://www.christfellowship.church/cf-logo-ocean.svg  (site header logo)
+cf-logo-white.svg        https://www.christfellowship.church/cf-logo-white.svg  (site header logo, reversed)
+verdex-mark.svg          Verdex reference site: _ref/verdex-v2/lms/icon.svg
+
+Photos
+img/volunteers-lobby.webp  https://www.christfellowship.church/assets/images/about/impact-2.webp  (volunteers serving in a lobby, about page)
+img/missions-packing.webp  https://www.christfellowship.church/assets/images/volunteer/hero.webp  (meal-packing volunteers, volunteer page)
+img/welcome-team.webp      https://www.christfellowship.church/assets/images/home/bg-vid.webp  (welcome team greeting guests, home page)
+img/campus.webp            https://www.christfellowship.church/assets/images/home/home-hero-bg.webp  (a campus chapel with palms, home page hero; campus not named on the page)
+img/seu-students.jpg       https://cdn.prod.website-files.com/66018f40a3a217b3a132d041/662bab18eec03369905e3d88_hero-p-1080.jpg  (CFSEU students studying, cfseu.com)
+img/seu-workshop.jpg       https://cdn.prod.website-files.com/66018f40a3a217b3a132d041/662bbaa1d382cfe32f5b126c_workshops.png  (small group discussion, workshops section of cfseu.com/leadership-development; converted PNG to JPEG)
+
+Fonts
+fonts/figtree-latin.woff2       Google Fonts, Figtree (OFL), stand-in for Proxima Nova, which christfellowship.church self-hosts under a commercial licence
+fonts/merriweather-latin.woff2  Google Fonts, Merriweather (OFL); christfellowship.church uses Merriweather as its serif

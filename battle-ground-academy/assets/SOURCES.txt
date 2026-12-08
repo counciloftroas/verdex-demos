@@ -1,0 +1,18 @@
+Images (downloaded 2026-12-08 from battlegroundacademy.org, resized for the demo; rights belong to Battle Ground Academy)
+img/el-pitch-stage.jpg   https://www.battlegroundacademy.org/userfiles/battlegroundacademymvc/04-academics/header-images/Academic%20Concentrations%20Header.jpg  (page: https://www.battlegroundacademy.org/academics/academic-concentrations)
+img/campus-building.jpg  https://www.battlegroundacademy.org/userfiles/battlegroundacademymvc/04-academics/carousel-academic/1.jpg  (page: https://www.battlegroundacademy.org/academics/academic-concentrations/entrepreneurial-leadership-program)
+img/collab-lounge.jpg    https://www.battlegroundacademy.org/userfiles/battlegroundacademymvc/04-academics/carousel-academic/2.jpg  (same page)
+img/atrium.jpg           https://www.battlegroundacademy.org/userfiles/battlegroundacademymvc/04-academics/carousel-academic/3.jpg  (same page)
+img/students-quad.jpg    https://www.battlegroundacademy.org/userfiles/battlegroundacademymvc/02-about-us/Header-Images/Mission-Values-Header.jpg  (page: https://www.battlegroundacademy.org/about-us/mission-values)
+img/college-center.jpg   https://www.battlegroundacademy.org/userfiles/battlegroundacademymvc/01-widget/promo/college-counseling-header-1.jpg  (page: https://www.battlegroundacademy.org/academics/academic-concentrations)
+img/campus-aerial.jpg    https://www.battlegroundacademy.org/userfiles/battlegroundacademymvc/02-about-us/Header-Images/campus-bga-00.jpg  (page: https://www.battlegroundacademy.org/about-us/mission-values)
+
+Logos
+logo-white.svg   https://www.battlegroundacademy.org/Images/img/global/logo.svg (original, white monogram for dark backgrounds)
+logo-navy.svg    derived from logo.svg: fills recoloured to BGA navy #071240 for light backgrounds
+logo-square.png  https://www.battlegroundacademy.org/website-logo.png
+
+Fonts
+fonts/poppins-*.woff2         https://www.battlegroundacademy.org/Fonts/poppins/ (self-hosted by BGA; Poppins is OFL, Google Fonts)
+fonts/dm-serif-display-italic.woff2  https://fonts.gstatic.com/s/dmserifdisplay/v16/-nFhOHM81r4j6k0gjAW3mujVU2B2G_VB0PD2.woff2 (italic, referenced in BGA global.css for headings; OFL)
+fonts/dm-serif-display.woff2         https://fonts.gstatic.com/s/dmserifdisplay/v17/-nFnOHM81r4j6k0gjAW3mujVU2B2G_Bx0vrx52g.woff2 (upright; BGA global.css also declares it; OFL)

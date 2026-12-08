@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dashboard · Family Church in The Farms Learning</title>
+<link rel="icon" href="assets/fc-icon.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body data-page="dashboard">
+<main class="content" id="main">
+  <div class="page-head">
+    <div>
+      <h1 id="greet">Good to see you, Jordan</h1>
+      <p>You're in week 2 of Residency Foundations. Pick up where you left off.</p>
+    </div>
+  </div>
+
+  <div class="hello">
+    <a class="card resume" id="resume" href="lesson.html" style="color:inherit;text-decoration:none">
+      <div class="ph" style="background-image:url('assets/img/groups.jpg')" role="img" aria-label="A Family Church group meeting together"></div>
+      <div class="body">
+        <h2 id="resume-title">A neighborhood church for every neighborhood</h2>
+        <p class="muted small" id="resume-meta">Residency Foundations · Module 2 · Reading · 5 min</p>
+        <div class="row"><span class="muted small" id="resume-bar" style="flex:1"></span><span class="btn btn-primary">Continue</span></div>
+      </div>
+    </a>
+    <section class="card overall" aria-label="Overall progress">
+      <div id="ring"></div>
+      <div class="facts">
+        <h2 style="font-size:20px">Your progress</h2>
+        <div><b id="f-lessons">0</b> lessons complete</div>
+        <div id="f-courses"></div>
+        <div><b>5</b>-week streak</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="stats">
+    <div class="card stat"><div class="label">Current pathway</div><div class="value">Residency</div><div class="rule on"></div></div>
+    <div class="card stat"><div class="label">Lessons this week</div><div class="value">4</div><div class="rule"></div></div>
+    <div class="card stat"><div class="label">Next due</div><div class="value" id="nextdue">Dec 11</div><div class="rule"></div></div>
+    <div class="card stat"><div class="label">Quiz average</div><div class="value" id="quizavg">92%</div><div class="rule"></div></div>
+  </div>
+
+  <div class="two">
+    <section class="card">
+      <div class="card-head"><h2>My courses</h2><a href="catalog.html">All courses</a></div>
+      <ul class="list" id="courses"></ul>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Coming up</h2></div>
+      <ul class="list">
+        <li><div class="date" data-days="3"><b>11</b><span>Dec</span></div><div><b style="color:var(--heading);font-weight:600;font-size:14px">Neighborhood check quiz</b><div class="muted small">Residency · Module 2</div></div></li>
+        <li><div class="date" data-days="6"><b>14</b><span>Dec</span></div><div><b style="color:var(--heading);font-weight:600;font-size:14px">Cohort huddle with your coach</b><div class="muted small">Residency 2026 · 7:00 pm</div></div></li>
+        <li><div class="date" data-days="10"><b>18</b><span>Dec</span></div><div><b style="color:var(--heading);font-weight:600;font-size:14px">Neighborhood map assignment</b><div class="muted small">Residency · Module 2</div></div></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:24px">
+    <div class="card-head"><h2>Cohort discussion</h2><span class="muted small">Residency 2026 · Module 2</span></div>
+    <div class="thread">
+      <div class="avatar sky">MV</div>
+      <div><div class="who"><b>Marisol Vega</b> · 2 hours ago</div><p>I walked my street on Saturday and realized I know four of my neighbors by name. This week I'm praying for them by name and asking one family over for dinner.</p></div>
+    </div>
+    <div class="thread">
+      <div class="avatar cream">HB</div>
+      <div><div class="who"><b>Hannah Brooks</b> · 1 hour ago</div><p>The question about which language the neighborhood speaks stuck with me. On my street it's youth sports and Friday nights, so that's where I'm starting.</p></div>
+    </div>
+    <form class="reply" id="reply"><input type="text" placeholder="Add to the discussion" aria-label="Add to the discussion"><button class="btn btn-primary" type="submit">Post</button></form>
+  </section>
+</main>
+<script>
+FC.page = function () {
+  var ov = FC.overall();
+  document.getElementById("ring").innerHTML = FC.ring(ov.pct, 112, 10, false, "Overall progress");
+  document.getElementById("f-lessons").textContent = ov.done + " of " + ov.total;
+  document.getElementById("reply").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var inp = this.querySelector("input"), v = inp.value.trim(); if (!v) return;
+    var d = document.createElement("div"); d.className = "thread";
+    d.innerHTML = '<div class="avatar">' + FC.learner.initials + '</div><div><div class="who"><b>' + FC.learner.name + '</b> · Just now</div><p>' + FC.esc(v) + "</p></div>";
+    this.parentNode.insertBefore(d, this); inp.value = "";
+  });
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  document.querySelectorAll(".date[data-days]").forEach(function (el, i) {
+    var d = new Date(); d.setDate(d.getDate() + +el.dataset.days);
+    el.innerHTML = "<b>" + d.getDate() + "</b><span>" + M[d.getMonth()] + "</span>";
+    if (i === 0) document.getElementById("nextdue").textContent = M[d.getMonth()] + " " + d.getDate();
+  });
+  var fin = FC.courses.filter(function (c) { return FC.courseStats(c).pct === 100; }).length;
+  document.getElementById("f-courses").innerHTML = "<b>" + fin + "</b> finished · <b>" + (FC.courses.length - fin) + "</b> in progress";
+  var h = new Date().getHours();
+  document.getElementById("greet").textContent = (h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening") + ", " + FC.learner.first;
+  var res = FC.course("residency"), nx = FC.next(res);
+  if (nx) {
+    document.getElementById("resume-meta").textContent = "Residency Foundations · Module " + (nx.mi + 1) + " · " + nx.lesson[1];
+    document.getElementById("resume-title").textContent = nx.lesson[0];
+    if (nx.lesson[2]) document.getElementById("resume").href = nx.lesson[2]; else document.getElementById("resume").href = "course-residency.html";
+  }
+  var ms = FC.moduleStats(res, nx ? nx.mi : 0);
+  document.getElementById("resume-bar").textContent = "Lesson " + ((nx ? nx.li : 0) + 1) + " of " + ms.total + " in this module";
+  document.getElementById("courses").innerHTML = FC.courses.map(function (c) {
+    var s = FC.courseStats(c);
+    return '<li class="course-row"><img src="' + c.photo + '" alt="" width="56" height="56"><div><a class="t" href="course-' + c.id + '.html">' + c.short + '</a><div class="sub">' + s.done + " of " + s.total + " lessons" + (s.pct === 100 ? " · Complete" : "") + "</div>" + FC.bar(s.pct, c.short + " progress") + '</div><div class="pct">' + s.pct + "%</div></li>";
+  }).join("");
+  try { var q = JSON.parse(localStorage.getItem("fcfarms.quiz.v1")); if (q && q.total) document.getElementById("quizavg").textContent = Math.round((q.score / q.total * 100 + 92 * 3) / 4) + "%"; } catch (e) {}
+};
+</script>
+</body>
+</html>

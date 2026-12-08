@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Interview questions that don’t lead · Battle Ground Academy Learning</title>
+<link rel="icon" href="assets/logo-square.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app" data-page="lesson">
+  <div class="main"><div class="wrap">
+    <div class="crumb"><a href="course-ame.html">Applied Models of Economics Honors</a> / <a href="course-ame.html#m3">Module 3: Customer discovery</a></div>
+    <div class="lesson">
+      <article class="card article">
+        <h1>Interview questions that don’t lead</h1>
+        <p class="lede">Your partner founder has handed your team a critical question. Before you can answer it, you need evidence from the people who would actually buy, use or pay. This lesson is about getting honest answers in an interview.</p>
+        <figure class="figure"><img src="assets/img/collab-lounge.jpg" alt="A collaborative workspace on the Battle Ground Academy campus"></figure>
+
+        <h2>Why most interview questions fail</h2>
+        <p>When you care about an idea, it is natural to ask questions that invite agreement: “Would you use an app that…?” or “Don’t you think…?” People are polite. They say yes, and you walk away with a compliment instead of evidence. In the Lean LaunchPad method, every box on your business model canvas starts as a hypothesis. An interview is how you test one, so each question has to leave room for the answer you don’t want to hear.</p>
+
+        <h2>Three rules for a good question</h2>
+        <ul class="pts">
+          <li><b>Ask about the past, not the future.</b> People are poor predictors of what they will do and good reporters of what they did. Start with “Tell me about the last time…”</li>
+          <li><b>Ask about the problem, not your solution.</b> Hold your idea until the end, if you share it at all. Once you pitch, the interview turns into a sales call.</li>
+          <li><b>Ask what they already spend.</b> Time, money and workarounds are evidence. If someone has never tried to solve the problem, it may not hurt enough to build a business around.</li>
+        </ul>
+        <div class="swap">
+          <div class="no"><span class="lab">Instead of</span>“Would you buy a subscription for this?”</div>
+          <div class="yes"><span class="lab">Ask</span>“How do you handle this today, and what does it cost you?”</div>
+          <div class="no"><span class="lab">Instead of</span>“Do you like our idea?”</div>
+          <div class="yes"><span class="lab">Ask</span>“What is the hardest part of this for you?”</div>
+        </div>
+
+        <h2>In the room</h2>
+        <p>Send two people to every interview: one asks, one writes. Listen far more than you speak. When you hear something surprising, follow it with “Why was that?” or “Can you show me?” Write down the person’s exact words, not your summary of them. Close every interview by asking who else you should talk to. That is how a team of four gets from five interviews to twenty.</p>
+
+        <h2>When the evidence says no</h2>
+        <p>Some of your hypotheses will not survive the week. That is the point. A crossed-out hypothesis is progress, because it keeps your team from building the wrong thing for your founder or for yourselves. Fall forward: record what you learned, adjust the hypothesis, and rewrite the next round of questions.</p>
+
+        <section class="take" aria-labelledby="kt">
+          <h2 id="kt">Key takeaways</h2>
+          <ol>
+            <li>Every assumption on your canvas is a hypothesis until a customer confirms it.</li>
+            <li>Ask about past behavior, not future intentions.</li>
+            <li>Keep your solution out of the interview until you understand the problem.</li>
+            <li>Capture exact words, then ask who else you should talk to.</li>
+            <li>A disproven hypothesis is a result, not a failure.</li>
+          </ol>
+        </section>
+
+        <section class="reflect">
+          <label for="refl">Reflection</label>
+          <p class="muted">Write the critical question your partner start-up gave your team. Then draft two interview questions that test it without leading.</p>
+          <textarea id="refl" placeholder="e.g. Critical question: Will parents pay for… Question 1: Tell me about the last time…"></textarea>
+          <div class="saved" id="saved" aria-live="polite"></div>
+        </section>
+
+        <div class="lesson-foot">
+          <button class="btn btn-primary" id="complete" type="button">Mark lesson complete</button>
+          <a class="btn btn-ghost" href="quiz.html">Take the lesson check</a>
+        </div>
+      </article>
+
+      <aside class="aside">
+        <div class="card">
+          <h3>Module 3: Customer discovery</h3>
+          <ul class="plain toc" id="toc"></ul>
+        </div>
+        <div class="card">
+          <h3>Course progress</h3>
+          <div style="display:flex;align-items:center;gap:16px" id="cprog"></div>
+        </div>
+      </aside>
+    </div>
+  </div></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var S = BGAStore, K = BGA.lessonKey, c = S.course('ame'), RK = 'bga-demo-reflection';
+  var ta = document.getElementById('refl'), saved = document.getElementById('saved'), t;
+  try { ta.value = localStorage.getItem(RK) || ''; if (ta.value) saved.textContent = 'Saved on this device'; } catch (e) {}
+  ta.addEventListener('input', function () {
+    clearTimeout(t);
+    t = setTimeout(function () { try { localStorage.setItem(RK, ta.value); saved.textContent = 'Saved on this device'; } catch (e) {} }, 300);
+  });
+
+  var btn = document.getElementById('complete');
+  function paint() {
+    var d = S.isDone(K);
+    btn.textContent = d ? 'Completed' : 'Mark lesson complete';
+    btn.classList.toggle('is-done', d);
+    btn.setAttribute('aria-pressed', d ? 'true' : 'false');
+    document.getElementById('toc').innerHTML = c.modules[2].l.map(function (l, i) {
+      var k = 'ame-2-' + i, cls = (S.isDone(k) ? 'done' : '') + (k === K ? ' cur' : '');
+      return '<li class="' + cls + '"><span class="dot"></span>' + (k === K ? l : '<span>' + l + '</span>') + '</li>';
+    }).join('');
+    var p = S.coursePct(c);
+    document.getElementById('cprog').innerHTML = BGARing(p.pct, 64, 6) + '<div class="small"><b style="color:var(--heading)">' + p.n + ' of ' + p.of + ' lessons</b><br><span class="muted">Applied Models of Economics</span></div>';
+  }
+  btn.addEventListener('click', function () {
+    var d = S.done(), i = d.indexOf(K);
+    if (i > -1) d.splice(i, 1); else d.push(K);
+    S.setDone(d); paint();
+  });
+  paint();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>A neighborhood church for every neighborhood · Family Church in The Farms Learning</title>
+<link rel="icon" href="assets/fc-icon.png">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body data-page="lesson">
+<main class="content" id="main">
+  <div class="crumbs"><a href="catalog.html">Courses</a> / <a href="course-residency.html">Residency Foundations</a> / Module 2</div>
+  <div class="lesson-layout">
+    <article class="prose">
+      <div class="lesson-hero" style="background-image:url('assets/img/serve-day.jpg')" role="img" aria-label="Family Church volunteers on a neighborhood serve day"></div>
+      <h1>A neighborhood church for every neighborhood</h1>
+      <p class="muted small" style="margin-bottom:24px">Module 2 · Lesson 1 · 5 min read</p>
+      <p class="lede">Our vision is to take the gospel to every person in every neighborhood in South Florida. That vision is too big for any one building. It needs a neighborhood church in every neighborhood.</p>
+
+      <h2>The gospel moves through places</h2>
+      <p>When Jesus sent out the seventy-two, he did not send them to a region. He sent them “ahead of him, two by two, into every town and place where he himself was about to go” (Luke 10:1). Paul told the Athenians that God determined “the boundaries of their dwelling place, that they should seek God” (Acts 17:26–27). Where people live is not an accident. It is where God means to be found.</p>
+      <p>A regional church asks people to come to it. A neighborhood church goes to them. It meets in the places people already walk past, and it is led by people who already belong there.</p>
+
+      <h2>Four parts of one strategy</h2>
+      <p><strong>A neighborhood church.</strong> A family of believers who know their neighbors by name and gather to learn the Bible, build their families and love their neighbors.</p>
+      <p><strong>In a neighborhood building.</strong> Close enough that a neighbor could walk or drive a few minutes, in a place the neighborhood already recognizes.</p>
+      <p><strong>With a neighborhood pastor.</strong> A shepherd who lives there, shops there and sends his kids to school there. People trust the pastor they see on Tuesday as well as Sunday.</p>
+      <p><strong>Who speaks the neighborhood language.</strong> Sometimes that is literal: our family of churches includes Spanish- and Portuguese-speaking congregations. Sometimes it is cultural: the rhythms, worries and hopes of a particular place.</p>
+
+      <blockquote>“Seek the welfare of the city where I have sent you into exile, and pray to the LORD on its behalf, for in its welfare you will find your welfare.”<cite>Jeremiah 29:7</cite></blockquote>
+
+      <h2>Your first job is to be a neighbor</h2>
+      <p>As a resident, it is tempting to think your first task is to gather a crowd. It isn't. Your first task is to become a neighbor: to learn the streets, pray for the families on them and look for ways to bless them. We gather together so that we can scatter together. A church planted this way is not a guest in its neighborhood. It is family.</p>
+
+      <section class="card takeaways" aria-labelledby="kt">
+        <h2 id="kt">Key takeaways</h2>
+        <ol>
+          <li>The vision is every person in every neighborhood, which requires many neighborhood churches, not one big one.</li>
+          <li>The strategy has four parts: a neighborhood church, a neighborhood building, a neighborhood pastor and the neighborhood language.</li>
+          <li>Language can be literal or cultural. Both matter.</li>
+          <li>A planter's first job is to become a neighbor and seek the welfare of the place God has sent them.</li>
+        </ol>
+      </section>
+
+      <section class="card reflect">
+        <label for="reflection">Reflection</label>
+        <p class="hint">Describe the neighborhood God is putting on your heart. Where do people gather, what language do they speak, and who is not yet being reached? Your coach will see this before your huddle.</p>
+        <textarea id="reflection" placeholder="Start writing. Your answer saves as you type."></textarea>
+        <div class="saved" id="saved" aria-live="polite"></div>
+      </section>
+
+      <div class="lesson-actions">
+        <button class="btn btn-primary" id="complete" type="button">Mark lesson complete</button>
+        <a class="btn btn-ghost" href="quiz.html">Take the neighborhood check</a>
+      </div>
+    </article>
+
+    <aside class="side-stack">
+      <section class="card">
+        <h3>Module 2</h3>
+        <p class="muted small" style="margin-bottom:16px">A Neighborhood Church for Every Neighborhood</p>
+        <div id="mbar" style="margin-bottom:16px"></div>
+        <ul class="toc" id="toc"></ul>
+      </section>
+      <section class="card">
+        <h3 style="margin-bottom:8px">Read with your cohort</h3>
+        <p class="muted small">Marisol and Hannah are discussing this lesson.</p>
+        <a class="btn btn-ghost" style="margin-top:16px;width:100%" href="dashboard.html">Open discussion</a>
+      </section>
+    </aside>
+  </div>
+</main>
+<script>
+FC.page = function () {
+  var c = FC.course("residency"), MI = 1, KEY = "residency:1:0", RK = "fcfarms.reflection.v1";
+  function draw() {
+    var ms = FC.moduleStats(c, MI);
+    document.getElementById("mbar").innerHTML = '<div style="display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px"><span>' + ms.done + ' of ' + ms.total + ' complete</span><span>' + ms.pct + '%</span></div>' + FC.bar(ms.pct, "Module progress");
+    document.getElementById("toc").innerHTML = c.modules[MI].lessons.map(function (l, li) {
+      var k = "residency:" + MI + ":" + li, d = FC.isDone(k);
+      var t = l[2] && li !== 0 ? '<a href="' + l[2] + '">' + FC.esc(l[0]) + '</a>' : FC.esc(l[0]);
+      return '<li class="' + (d ? "done" : "") + (li === 0 ? " here" : "") + '"><span class="ic">' + (d ? FC.check : "") + '</span><span>' + t + '</span></li>';
+    }).join("");
+    var b = document.getElementById("complete");
+    if (FC.isDone(KEY)) { b.textContent = "Completed · Undo"; b.className = "btn btn-ghost"; }
+    else { b.textContent = "Mark lesson complete"; b.className = "btn btn-primary"; }
+    var side = document.querySelector(".side-profile .ring");
+    if (side) side.outerHTML = FC.ring(FC.overall().pct, 52, 5, true, "Overall progress");
+  }
+  document.getElementById("complete").addEventListener("click", function () {
+    if (FC.isDone(KEY)) FC.unmark(KEY); else FC.markDone(KEY);
+    draw();
+  });
+  var ta = document.getElementById("reflection"), saved = document.getElementById("saved"), t;
+  try { ta.value = localStorage.getItem(RK) || ""; if (ta.value) saved.textContent = "Saved on this device"; } catch (e) {}
+  ta.addEventListener("input", function () {
+    clearTimeout(t);
+    t = setTimeout(function () { try { localStorage.setItem(RK, ta.value); saved.textContent = "Saved on this device"; } catch (e) {} }, 300);
+  });
+  draw();
+};
+</script>
+</body>
+</html>

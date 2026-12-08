@@ -1,0 +1,16 @@
+Image and font sources for the Family Church in The Farms Learning demo.
+All images downloaded from gofamilychurch.org on 2026-12-08, resized/re-encoded to JPEG (max 1600px) for the demo.
+
+fc-icon.png            https://gofamilychurch.org/wp-content/uploads/2021/05/cropped-FC-Icon-Transparent.png  (site favicon / FC mark)
+fc-lockup-dark.png     https://gofamilychurch.org/wp-content/uploads/2021/05/FC-Lockups-B_Campus-HOR-LU-1.png  (header logo, dark)
+img/farms-campus.jpg   https://gofamilychurch.org/wp-content/uploads/2021/05/FCF.jpg  (Family Church in The Farms campus sign; used on the Jupiter Farms location page)
+img/farms-kids.jpg     https://gofamilychurch.org/wp-content/uploads/2024/04/FarmsKids.png  (Farms kids ministry; Jupiter Farms location page)
+img/first-connection.jpg https://gofamilychurch.org/wp-content/uploads/2022/12/FirstConnectionLakeParkImage.jpg  (First Connection, Lake Park)
+img/serve-day.jpg      https://gofamilychurch.org/wp-content/uploads/2023/07/ServeDay08.jpg  (Serve Day volunteers)
+img/groups.jpg         https://gofamilychurch.org/wp-content/uploads/2023/09/groups-hero-juxt-1200.webp  (Groups page hero)
+
+verdex-mark.svg / verdex-mark-dark.svg  Verdex "Fold" mark, extracted from verdex-v2/lms/icon.svg (Verdex's own asset).
+
+fonts/montserrat-var.woff2   Montserrat (Google Fonts, OFL), latin subset, variable 400-700. https://fonts.google.com/specimen/Montserrat
+fonts/playfair-italic-var.woff2  Playfair Display Italic (Google Fonts, OFL), latin subset, variable 400-600. https://fonts.google.com/specimen/Playfair+Display
+Both families are loaded by gofamilychurch.org (Divi theme: Montserrat for body and headings, Playfair Display italic for blockquotes).

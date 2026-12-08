@@ -1,0 +1,1 @@
+window.PINE_MODEL={"ai-classroom": {"done": 8, "total": 28, "modules": [4, 4, 4, 4, 4, 4, 4]}, "campus-classroom": {"done": 4, "total": 30, "modules": [4, 4, 4, 4, 4, 4, 3, 3]}, "new-faculty": {"done": 20, "total": 24, "modules": [4, 4, 4, 4, 4, 4]}};
